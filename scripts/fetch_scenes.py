@@ -48,7 +48,7 @@ WINTER = {  # the ten that scripts/choose_floods.py picked, all after the last f
     "fens-2026": ("February 2026", (500, 250, 550, 300), "2026-02-14", "2026-02-13", 132),
     "windrush-2026": ("February 2026", (400, 200, 450, 250), "2026-02-14", "2026-02-13", 132),
     "tyne-2026": ("March 2026", (350, 550, 400, 600), "2026-03-14", "2026-03-14", 30),
-    "devon-2025": ("December 2025", (250, 50, 300, 100), "2025-12-19", "2025-12-19", 103),
+    "rother-2026": ("January 2026", (550, 100, 600, 150), "2026-01-10", "2026-01-09", 59),
 }
 DRY = ("2023-02-14", "2023-03-07")  # the driest February in England for 30 years
 SUMMER = ("2025-07-01", "2025-07-14")  # after the driest spring in England for more than a century
