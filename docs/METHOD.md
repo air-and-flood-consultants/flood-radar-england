@@ -136,6 +136,27 @@ be compared, the map shows 4.2 square km of water and the photo 1.7. (The whole 
 the flood was draining. Of the extra water, 84% lies within 200 m of water in the photo, where only 2% of the dry ground does. All but 0.3% of
 the mapped water is inside Flood Zones 2 and 3. That is our reading and not a proof. A better exam would have had both pictures on one day.
 
+## A later winter
+
+This test uses floods of winter 2025/26, which came after every flood the network learned from. The network, its cut-off and every rival's level
+stay as they were. **We fixed the rule below, and saved it, before we opened any picture of that winter.** We set its levels by looking at what
+the river gauges had said at the eleven places used before, where at least 53% of gauges ran high, and on four days without a flood, where at
+most 8% did.
+
+1. **Squares.** Every 50 km square of the National Grid with at least 80% of its area in England.
+2. **Days.** A radar pass over the whole square from 1 November 2025 to 15 March 2026, and a photo from the same day or the day either side.
+3. **Flood.** At least five Environment Agency flow gauges in the square, and at least half of them ran high in the seven days up to the radar pass.
+   High means a daily mean flow above the level passed on 2% of days from October 2015 to September 2025.
+4. **Clear sky.** At least 625 square km, a quarter of the square, that the photo's own classification calls plants, bare ground or water, on ground outside
+   the nine boxes the network learned from. No more than 1% snow. At this step we count only the total. We do not look at how much is water.
+5. **One day for each square.** A photo from the same day as the radar comes first, then the most gauges running high, then the most clear ground.
+6. **At most ten squares**, those with the most gauges running high.
+7. **Scoring.** Ground inside the nine boxes the network learned from is never scored. The main figure is made as in the first test: each flood
+   counts once, and a flood is named by the month of the radar pass. We also give the average where each place counts once.
+8. **Too little water.** Where the photo shows under 1 square km of flood water, an overlap says little. Such a place is left out of the main figure,
+   but it is listed with what was mapped, and we give the average with it counted too.
+9. If fewer than three places qualify, there is no test.
+
 ## Two dry spells
 
 February 2023 was the driest February in England for 30 years. Spring 2025 was
