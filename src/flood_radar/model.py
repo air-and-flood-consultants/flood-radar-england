@@ -82,7 +82,8 @@ class Network:
         out = np.repeat(b[:, None], rows * cols, axis=1)
         for i in range(k.shape[2]):
             for j in range(k.shape[3]):
-                out += k[:, :, i, j] @ p[:, i : i + rows, j : j + cols].reshape(len(x), -1)
+                # numpy before 2.3 takes a very slow path unless the weights lie side by side in memory
+                out += np.ascontiguousarray(k[:, :, i, j]) @ p[:, i : i + rows, j : j + cols].reshape(len(x), -1)
         return out.reshape(-1, rows, cols)
 
     def _block(self, x, name):
