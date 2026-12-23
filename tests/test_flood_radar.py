@@ -418,6 +418,62 @@ def test_the_method_quotes_the_results():
     assert f"from {pct(u['U-Net']['worst_flood'])} to {pct(u['U-Net']['best_flood'])} by flood" in flat and f"cover {pct(np.mean([p['zones_cover'] for p in METRICS['places'].values()]))} of the ground" in flat
 
 
+# the later winter
+
+
+CHOICE = json.loads((ROOT / "results/winter_choice.json").read_text())
+WINTER = METRICS["winter"]
+
+
+def test_the_later_floods_are_the_ones_the_rule_picks():
+    """Work the rule out again from the list of every pass and photo, and compare it with what was fetched and scored."""
+    rule, best = CHOICE["rule"], {}
+    for s in CHOICE["squares"]:
+        for p in s["pairs"]:
+            assert p["fits"] == (p["clear_new_ground_km2"] >= rule["clear_new_ground_km2"] and p["snow"] <= rule["most_snow"]) and p["gauges_high"] >= rule["gauges_high_at_least"] and p["days_apart"] <= 1
+        fits = sorted((p for p in s["pairs"] if p["fits"]), key=lambda p: (p["days_apart"], -p["gauges_high"], -p["clear_new_ground_km2"]))
+        assert bool(fits) == ("best" in s) and ("why" in s) != bool(s.get("chosen"))
+        if fits:
+            assert s["best"] == fits[0]
+            best[tuple(s["square"])] = fits[0]
+    first = sorted(best, key=lambda k: (-best[k]["gauges_high"], -best[k]["clear_new_ground_km2"]))[: rule["most_places"]]
+    assert set(first) == {tuple(s["square"]) for s in CHOICE["squares"] if s.get("chosen")}
+    places = _scripts("fetch_scenes").WINTER
+    assert {(km, photo, day, orbit) for _, km, photo, day, orbit in places.values()} == {(k, best[k]["photo"], best[k]["radar"][:10], best[k]["orbit"]) for k in first}
+    assert set(WINTER["places"]) == set(places) and all(WINTER["places"][n]["radar"] == best[v[1]]["radar"] for n, v in places.items())
+    assert min(p["radar"] for p in WINTER["places"].values()) > max(p["radar"] for p in METRICS["places"].values())
+
+
+def _scripts(name):
+    import importlib
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        return importlib.import_module(name)
+    finally:
+        sys.path.pop(0)
+
+
+def test_ground_the_network_learned_from_is_not_scored():
+    box = (400_000, 200_000, 450_000, 250_000)  # between the boxes of Oxford and of Tewkesbury
+    e, n = np.meshgrid(np.arange(box[0] + 10, box[2], 20), np.arange(box[3] - 10, box[1], -20))
+    learned = np.zeros(e.shape, bool)
+    for _, km, *_ in _scripts("fetch_scenes").SCENES.values():
+        learned |= (e > km[0] * 1000) & (e < km[2] * 1000) & (n > km[1] * 1000) & (n < km[3] * 1000)
+    pytest.importorskip("pandas")
+    assert np.array_equal(_scripts("choose_floods").new_ground(box, 20), ~learned) and 0.3 < learned.mean() < 0.9
+
+
+def test_the_averages_of_the_later_winter_add_up():
+    counted = {n: p for n, p in WINTER["places"].items() if p["in_the_score"]}
+    assert len(counted) == WINTER["places_in_the_score"] and len({p["flood"] for p in counted.values()}) == WINTER["floods"]
+    assert all((p["water_in_photo_km2"] >= WINTER["least_water_km2"]) == p["in_the_score"] for p in WINTER["places"].values())
+    for k, v in WINTER["by_place"].items():
+        each = [p["scores"][k]["overlap"] for p in counted.values()]
+        assert abs(np.mean(each) - v["overlap"]) < 0.001 and v["worst"] == min(each) and v["best"] == max(each)
+
+
 def test_the_words_about_summer_are_true():
     p, text = json.loads((ROOT / "results/passes.json").read_text()), " ".join((ROOT / "docs/METHOD.md").read_text(encoding="utf-8").split())
     w, s = p["winter"], p["summer"]

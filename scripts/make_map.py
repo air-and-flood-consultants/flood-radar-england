@@ -23,29 +23,39 @@ NAMES = {
     "ouse-2023": "Great Ouse, Buckingham to Milton Keynes", "trent-2024": "River Trent, Nottingham and Newark", "thames-2024": "River Thames, Oxford", "avon-2024": "Rivers Severn and Avon, Tewkesbury and Worcester", "nene-2024": "River Nene, Wellingborough to Peterborough",
     "york-2022": "Rivers Ouse and Swale, north of York", "somerset-2023": "Somerset Levels",
 }
-COLOURS = {"new": "#f47230", "both": "#257de0", "old": "#3d4650"}
+LATER = {
+    "bollin-2025": "Rivers Bollin and Weaver, Cheshire and south Manchester", "witham-2026": "River Witham and the Wolds, Lincolnshire", "chelmer-2026": "Rivers Chelmer, Colne and Stour, Essex", "stour-2026": "Rivers Stour and Yeo, Dorset and Somerset", "arden-2025": "River Avon, Stratford to Coventry",
+    "teme-2026": "Rivers Teme and Severn, Ludlow to Worcester", "fens-2026": "Great Ouse and the Fens, St Neots to Chatteris", "windrush-2026": "Rivers Windrush and Evenlode, Cotswolds", "tyne-2026": "River South Tyne, Haltwhistle to Hexham", "rother-2026": "Rivers Rother and Beult, Kent and East Sussex",
+}
+COLOURS = {"new": "#f47230", "both": "#257de0", "old": "#3d4650", "unknown": "#84b9f3"}
 KEY = [(COLOURS["new"], "seen by radar, not in the official record"), (COLOURS["both"], "seen by radar, and in the official record"), (COLOURS["old"], "in the official record, not open water when the radar passed")]
+LATER_KEY = [(COLOURS["both"], "on this map and in the photo"), (COLOURS["new"], "on this map only"), (COLOURS["old"], "in the photo only"), (COLOURS["unknown"], "on this map, but not scored: the photo could not tell, or the network learned from this ground")]
 
 
-def picture(ours, recorded, box, path):
-    """One map as a see-through PNG in the web's own projection. Returns its corners as latitude and longitude."""
-    import rasterio
+def picture(k, box, path):
+    """One map as a see-through PNG in the web's own projection, if there is a new one to draw. Returns its corners as latitude and longitude."""
     from PIL import Image
     from rasterio.transform import array_bounds, from_origin
     from rasterio.warp import Resampling, calculate_default_transform, reproject, transform_bounds
 
-    k = (np.where(ours & recorded, 2, np.where(ours, 1, np.where(recorded, 3, 0)))).astype(np.uint8)
-    here = from_origin(box[0], box[3], 20, 20)
-    there, w, h = calculate_default_transform("EPSG:27700", "EPSG:3857", k.shape[1], k.shape[0], *box, resolution=36)
-    out = np.zeros((h, w), np.uint8)
-    reproject(k, out, src_transform=here, src_crs="EPSG:27700", dst_transform=there, dst_crs="EPSG:3857", resampling=Resampling.nearest)
-    im = Image.fromarray(out, "P")
-    rgb = [0, 0, 0] + [int(COLOURS[c][i : i + 2], 16) for c in ("new", "both", "old") for i in (1, 3, 5)]
-    im.putpalette(rgb + [0] * (768 - len(rgb)))
-    im.save(path, transparency=0, optimize=True)
+    here, cols, rows = from_origin(box[0], box[3], 20, 20), (box[2] - box[0]) // 20, (box[3] - box[1]) // 20
+    there, w, h = calculate_default_transform("EPSG:27700", "EPSG:3857", cols, rows, *box, resolution=36)
+    if k is not None:
+        out = np.zeros((h, w), np.uint8)
+        reproject(k.astype(np.uint8), out, src_transform=here, src_crs="EPSG:27700", dst_transform=there, dst_crs="EPSG:3857", resampling=Resampling.nearest)
+        im = Image.fromarray(out, "P")
+        rgb = [0, 0, 0] + [int(COLOURS[c][i : i + 2], 16) for c in ("new", "both", "old", "unknown") for i in (1, 3, 5)]
+        im.putpalette(rgb + [0] * (768 - len(rgb)))
+        im.save(path, transparency=0, optimize=True)
+    elif not path.exists():
+        raise SystemExit(f"{path.name} is missing, and so is the map it is drawn from. Run evaluate.py or score_winter.py first.")
     west, south, east, north = transform_bounds("EPSG:3857", "EPSG:4326", *array_bounds(h, w, there))
-    assert rasterio
     return [[round(south, 5), round(west, 5)], [round(north, 5), round(east, 5)]]
+
+
+def against(ours, other):
+    """1 on this map only, 2 on both, 3 on the other only."""
+    return np.where(ours & other, 2, np.where(ours, 1, np.where(other, 3, 0)))
 
 
 def main():
@@ -56,9 +66,9 @@ def main():
     (ROOT / "docs/maps").mkdir(parents=True, exist_ok=True)
     data, met, scores = [], [], []
     for name, p in (m["places"] | (m["exam"] or {})).items():
-        z = np.load(a.raw / f"flood/maps/{name}.npz")
-        km = (SCENES | EXAM)[name][1]
-        corners = picture(z["ours"], z["recorded"], tuple(v * 1000 for v in km), ROOT / f"docs/maps/{name}.png")
+        drawn, km = a.raw / f"flood/maps/{name}.npz", (SCENES | EXAM)[name][1]
+        z = np.load(drawn) if drawn.exists() else {}
+        corners = picture(against(z["ours"], z["recorded"]) if "recorded" in z else None, tuple(v * 1000 for v in km), ROOT / f"docs/maps/{name}.png")  # without a new map, the picture that is there stays
         s = p["scores"]["U-Net, as shipped"]
         data.append(dict(id=name, name=NAMES[name], box=corners, facts={
             "Flood": p["flood"], "Radar passed": p["radar"].replace("T", " ") + " UTC", "Open flood water": f"{p['flood_water_km2']} km²", "On the official record": f"{100 * p['inside_recorded']:.0f}%, in {p['outlines']} outlines" if p["outlines"] else "no outline for this flood",

@@ -195,9 +195,13 @@ def main():
     ap.add_argument("--raw", required=True, type=Path)
     ap.add_argument("--steps", type=int, default=1500)
     ap.add_argument("--resume", action="store_true", help="keep the floods already in scores.json")
+    ap.add_argument("--trees-only", action="store_true", help="grow only the boosted trees that the exam and the later winter are scored against, with the published cut-offs; needs no PyTorch")
     a = ap.parse_args()
     out, work = a.raw / "flood/unseen", a.raw / "flood/work"
     out.mkdir(exist_ok=True), work.mkdir(exist_ok=True)
+    if a.trees_only:
+        m = json.loads((ROOT / "results/metrics.json").read_text())
+        return rival(one_by_one(a.raw, work), {n: {"flood": m["places"][n]["flood"], "settings": s} for n, s in m["settings"].items()}, a.raw / "flood/trees.joblib")
     places = []
     for f in sorted((a.raw / "flood/scenes").glob("*.npz")):
         p = load(f, work)
@@ -237,6 +241,15 @@ def main():
             print(p["name"], {k: {n: round(x, 2) for n, x in grade(c).items()} for k, c in results[p["name"]]["scores"].items()}, results[p["name"]]["settings"], f"{time.time() - t0:.0f} s", flush=True)
         path.write_text(json.dumps(results, indent=1, default=float))
     final(places, a.steps, results, a.raw / "flood/trees.joblib")
+
+
+def one_by_one(raw, work):
+    """The nine places in the usual order, each cleared from the disk before the next is read."""
+    for f in sorted((raw / "flood/scenes").glob("*.npz")):
+        yield load(f, work)
+        for k in "xf":
+            (work / f"{f.stem}_{k}.npy").unlink()
+        print(f.stem, "sampled", flush=True)
 
 
 def rival(places, results, path):

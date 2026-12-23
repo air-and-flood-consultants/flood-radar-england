@@ -135,7 +135,7 @@ def flood_map(where, date, km=10, orbit=None, save=None, web=None) -> dict:
     area, share = lambda m: round(float(m.sum()) * CELL**2 / 1e6, 2), lambda m: None if not here.any() else round(100 * float((here & m).sum() / here.sum()))  # noqa: E731
     codes, people = tables.people_near(box, water)
     here = water & tables.england_cells(box)  # England's records say nothing about water over the border
-    t = tables.tests()["shipped"]
+    t, later = tables.tests()["shipped"], tables.tests()["winter_2025_26"]
     out = {
         "place": name,
         "area_km": km,
@@ -148,7 +148,8 @@ def flood_map(where, date, km=10, orbit=None, save=None, web=None) -> dict:
         "postcodes_within_100_m": codes,
         "residents_of_those_postcodes": people,
         "built_up_land_not_mapped_pct": round(100 * built),
-        "how_good": f"On inland winter floods it had not seen, {t['right_pct']}% of the water it mapped was water, and it found {t['found_pct']}% of the open water a satellite photo showed. That leaves out ground the photo could not settle, such as wet mud. Counting all of that as dry, {t['strict_right_pct']}% was water.",
+        "how_good": f"On inland winter floods it had not seen, {t['right_pct']}% of the water it mapped was water, and it found {t['found_pct']}% of the open water a satellite photo showed. That leaves out ground the photo could not settle, such as wet mud. Counting all of that as dry, {t['strict_right_pct']}% was water. "
+        f"On the floods of winter 2025/26, which came after it was built, {later['right_pct']}% of the water it mapped was water ({later['strict_right_pct']}% counting unsettled ground as dry), and it found {later['found_pct']}%. That is the average of {later['floods']} floods at {later['places']} places, and the places differed a lot: the overlap between map and photo ran from {later['worst_place_pct']}% to {later['best_place_pct']}%.",
         "compared_with": f"{count} passes of the same orbit at the same time of year",
         "note": NOTE,
     }

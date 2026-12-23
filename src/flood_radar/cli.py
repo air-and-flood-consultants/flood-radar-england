@@ -58,10 +58,16 @@ def main(argv=None) -> int:
     elif a.cmd == "map":
         _say(r, a.orbit)
     else:
-        print(f"On {r['shipped']['places']} places in {r['shipped']['floods']} floods, each mapped by a network that had not seen that flood:")
-        print(f"  {'Method':<24}{'Overlap':>8}{'Right':>8}{'Found':>8}")
-        for k, v in r["methods_on_unseen_floods"].items():
-            print(f"  {k:<24}{v['overlap']:>7}%{v['right']:>7}%{v['found']:>7}%")
+        w = r["winter_2025_26"]
+        for title, methods in (
+            (f"First test, floods of 2019 to 2024. {r['shipped']['places']} places in {r['shipped']['floods']} floods, each mapped by a network that had not seen that flood:", r["methods_on_unseen_floods"]),
+            (f"Later test, floods of winter 2025/26, after the network was built. {w['places']} places in {w['floods']} floods, nothing changed:", w["methods"]),
+        ):
+            print(title)
+            print(f"  {'Method':<24}{'Overlap':>8}{'Right':>8}{'Found':>8}")
+            for k, v in methods.items():
+                print(f"  {k:<24}{v['overlap']:>7}%{v['right']:>7}%{v['found']:>7}%")
+        print(f"In the later test the overlap of this map ran from {w['worst_place_pct']}% to {w['best_place_pct']}% by place.")
         print(r["meaning"])
     return 0
 
