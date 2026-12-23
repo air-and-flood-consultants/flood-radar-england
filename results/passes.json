@@ -1,0 +1,286 @@
+{
+ "square_km_looked_at_each_time": 100,
+ "winter": {
+  "maps": 18,
+  "most_km2": 0.08,
+  "over_half_a_km2": [],
+  "all": [
+   {
+    "place": "Tewkesbury",
+    "time": "2023-02-17 17:50 UTC",
+    "orbit": 132,
+    "km2": 0.0
+   },
+   {
+    "place": "Tewkesbury",
+    "time": "2023-02-19 06:23 UTC",
+    "orbit": 154,
+    "km2": 0.0
+   },
+   {
+    "place": "Tewkesbury",
+    "time": "2023-02-22 17:58 UTC",
+    "orbit": 30,
+    "km2": 0.0
+   },
+   {
+    "place": "Tewkesbury",
+    "time": "2023-03-01 17:50 UTC",
+    "orbit": 132,
+    "km2": 0.0
+   },
+   {
+    "place": "Tewkesbury",
+    "time": "2023-03-03 06:23 UTC",
+    "orbit": 154,
+    "km2": 0.0
+   },
+   {
+    "place": "Newark",
+    "time": "2023-02-14 06:15 UTC",
+    "orbit": 81,
+    "km2": 0.08
+   },
+   {
+    "place": "Newark",
+    "time": "2023-02-17 17:50 UTC",
+    "orbit": 132,
+    "km2": 0.07
+   },
+   {
+    "place": "Newark",
+    "time": "2023-02-19 06:23 UTC",
+    "orbit": 154,
+    "km2": 0.0
+   },
+   {
+    "place": "Newark",
+    "time": "2023-02-26 06:15 UTC",
+    "orbit": 81,
+    "km2": 0.04
+   },
+   {
+    "place": "Newark",
+    "time": "2023-03-01 17:50 UTC",
+    "orbit": 132,
+    "km2": 0.06
+   },
+   {
+    "place": "Newark",
+    "time": "2023-03-03 06:23 UTC",
+    "orbit": 154,
+    "km2": 0.02
+   },
+   {
+    "place": "Buckingham",
+    "time": "2023-02-14 06:15 UTC",
+    "orbit": 81,
+    "km2": 0.0
+   },
+   {
+    "place": "Buckingham",
+    "time": "2023-02-17 17:50 UTC",
+    "orbit": 132,
+    "km2": 0.0
+   },
+   {
+    "place": "Buckingham",
+    "time": "2023-02-19 06:23 UTC",
+    "orbit": 154,
+    "km2": 0.0
+   },
+   {
+    "place": "Buckingham",
+    "time": "2023-02-22 17:58 UTC",
+    "orbit": 30,
+    "km2": 0.01
+   },
+   {
+    "place": "Buckingham",
+    "time": "2023-02-26 06:15 UTC",
+    "orbit": 81,
+    "km2": 0.0
+   },
+   {
+    "place": "Buckingham",
+    "time": "2023-03-01 17:50 UTC",
+    "orbit": 132,
+    "km2": 0.0
+   },
+   {
+    "place": "Buckingham",
+    "time": "2023-03-03 06:23 UTC",
+    "orbit": 154,
+    "km2": 0.0
+   }
+  ]
+ },
+ "summer": {
+  "maps": 20,
+  "most_km2": 3.22,
+  "over_half_a_km2": [
+   {
+    "place": "Tewkesbury",
+    "time": "2025-07-08 06:22 UTC",
+    "orbit": 154,
+    "km2": 1.71,
+    "least_within_4_days": 0.0
+   },
+   {
+    "place": "Tewkesbury",
+    "time": "2025-07-11 17:57 UTC",
+    "orbit": 30,
+    "km2": 1.91,
+    "least_within_4_days": 0.0
+   },
+   {
+    "place": "Newark",
+    "time": "2025-07-03 06:13 UTC",
+    "orbit": 81,
+    "km2": 3.22,
+    "least_within_4_days": 0.01
+   },
+   {
+    "place": "Newark",
+    "time": "2025-07-12 17:50 UTC",
+    "orbit": 132,
+    "km2": 0.82,
+    "least_within_4_days": 0.07
+   },
+   {
+    "place": "Buckingham",
+    "time": "2025-07-11 17:57 UTC",
+    "orbit": 30,
+    "km2": 0.89,
+    "least_within_4_days": 0.0
+   }
+  ],
+  "all": [
+   {
+    "place": "Tewkesbury",
+    "time": "2025-07-02 06:23 UTC",
+    "orbit": 154,
+    "km2": 0.04
+   },
+   {
+    "place": "Tewkesbury",
+    "time": "2025-07-05 17:58 UTC",
+    "orbit": 30,
+    "km2": 0.02
+   },
+   {
+    "place": "Tewkesbury",
+    "time": "2025-07-06 17:49 UTC",
+    "orbit": 132,
+    "km2": 0.0
+   },
+   {
+    "place": "Tewkesbury",
+    "time": "2025-07-08 06:22 UTC",
+    "orbit": 154,
+    "km2": 1.71,
+    "least_within_4_days": 0.0
+   },
+   {
+    "place": "Tewkesbury",
+    "time": "2025-07-11 17:57 UTC",
+    "orbit": 30,
+    "km2": 1.91,
+    "least_within_4_days": 0.0
+   },
+   {
+    "place": "Tewkesbury",
+    "time": "2025-07-12 17:50 UTC",
+    "orbit": 132,
+    "km2": 0.0
+   },
+   {
+    "place": "Newark",
+    "time": "2025-07-02 06:23 UTC",
+    "orbit": 154,
+    "km2": 0.01
+   },
+   {
+    "place": "Newark",
+    "time": "2025-07-03 06:13 UTC",
+    "orbit": 81,
+    "km2": 3.22,
+    "least_within_4_days": 0.01
+   },
+   {
+    "place": "Newark",
+    "time": "2025-07-06 17:49 UTC",
+    "orbit": 132,
+    "km2": 0.04
+   },
+   {
+    "place": "Newark",
+    "time": "2025-07-08 06:22 UTC",
+    "orbit": 154,
+    "km2": 0.03
+   },
+   {
+    "place": "Newark",
+    "time": "2025-07-09 06:15 UTC",
+    "orbit": 81,
+    "km2": 0.07
+   },
+   {
+    "place": "Newark",
+    "time": "2025-07-12 17:50 UTC",
+    "orbit": 132,
+    "km2": 0.82,
+    "least_within_4_days": 0.07
+   },
+   {
+    "place": "Buckingham",
+    "time": "2025-07-02 06:23 UTC",
+    "orbit": 154,
+    "km2": 0.0
+   },
+   {
+    "place": "Buckingham",
+    "time": "2025-07-03 06:13 UTC",
+    "orbit": 81,
+    "km2": 0.21
+   },
+   {
+    "place": "Buckingham",
+    "time": "2025-07-05 17:58 UTC",
+    "orbit": 30,
+    "km2": 0.11
+   },
+   {
+    "place": "Buckingham",
+    "time": "2025-07-06 17:48 UTC",
+    "orbit": 132,
+    "km2": 0.0
+   },
+   {
+    "place": "Buckingham",
+    "time": "2025-07-08 06:22 UTC",
+    "orbit": 154,
+    "km2": 0.0
+   },
+   {
+    "place": "Buckingham",
+    "time": "2025-07-09 06:15 UTC",
+    "orbit": 81,
+    "km2": 0.0
+   },
+   {
+    "place": "Buckingham",
+    "time": "2025-07-11 17:57 UTC",
+    "orbit": 30,
+    "km2": 0.89,
+    "least_within_4_days": 0.0
+   },
+   {
+    "place": "Buckingham",
+    "time": "2025-07-12 17:50 UTC",
+    "orbit": 132,
+    "km2": 0.0
+   }
+  ]
+ }
+}

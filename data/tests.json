@@ -1,0 +1,58 @@
+{
+ "shipped": {
+  "overlap_pct": 72,
+  "right_pct": 88,
+  "found_pct": 79,
+  "strict_overlap_pct": 65,
+  "strict_right_pct": 78,
+  "floods": 5,
+  "places": 9
+ },
+ "methods_on_unseen_floods": {
+  "Otsu split": {
+   "overlap": 2,
+   "right": 2,
+   "found": 97
+  },
+  "threshold": {
+   "overlap": 46,
+   "right": 70,
+   "found": 59
+  },
+  "before and after": {
+   "overlap": 54,
+   "right": 76,
+   "found": 64
+  },
+  "boosted trees": {
+   "overlap": 68,
+   "right": 83,
+   "found": 79
+  },
+  "U-Net": {
+   "overlap": 73,
+   "right": 86,
+   "found": 83
+  },
+  "U-Net, as shipped": {
+   "overlap": 72,
+   "right": 88,
+   "found": 79
+  }
+ },
+ "meaning": "overlap: water both agree on, as a share of water either shows. right: share of mapped water that was water. found: share of open water that was mapped. Percent, averaged over floods, against a satellite photo from the same day or the day either side. Ground the photo could not settle, such as wet mud, is left out.",
+ "exam": {
+  "york-2022": {
+   "flood": "February 2022",
+   "overlap": 26
+  },
+  "somerset-2023": {
+   "flood": "January 2023",
+   "overlap": 84
+  }
+ },
+ "wrongly_mapped_km2_per_1000": {
+  "in a dry February": 0.5,
+  "in a dry July": 3.1
+ }
+}

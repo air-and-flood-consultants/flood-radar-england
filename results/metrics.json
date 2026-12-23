@@ -1,0 +1,1077 @@
+{
+ "places": {
+  "don-2019": {
+   "flood": "November 2019",
+   "optical": "2019-11-18",
+   "radar": "2019-11-19T06:22",
+   "orbit": 154,
+   "scored_km2": 781,
+   "water_in_photo_km2": 16.1,
+   "scores": {
+    "Otsu split": {
+     "overlap": 0.035,
+     "right": 0.035,
+     "found": 0.97
+    },
+    "threshold": {
+     "overlap": 0.572,
+     "right": 0.832,
+     "found": 0.646
+    },
+    "before and after": {
+     "overlap": 0.636,
+     "right": 0.829,
+     "found": 0.732
+    },
+    "boosted trees": {
+     "overlap": 0.682,
+     "right": 0.813,
+     "found": 0.809
+    },
+    "U-Net": {
+     "overlap": 0.757,
+     "right": 0.875,
+     "found": 0.849
+    },
+    "U-Net, as shipped": {
+     "overlap": 0.739,
+     "right": 0.889,
+     "found": 0.814
+    }
+   },
+   "zones_cover": 0.502,
+   "flood_water_km2": 23.9,
+   "in_england_km2": 23.9,
+   "outlines": 41,
+   "recorded_km2": 32.7,
+   "inside_recorded": 0.459,
+   "outside_zones": 0.016,
+   "main_roads": 2,
+   "main_roads_m": 100,
+   "longest_roads": {
+    "A614": 80,
+    "A631": 20
+   },
+   "postcodes": 66,
+   "people": 1378,
+   "in_england": 1.0,
+   "copernicus": {
+    "overlap": 0.536,
+    "right": 0.961,
+    "found": 0.548,
+    "water_it_declined": 0.04
+   }
+  },
+  "aire-2020": {
+   "flood": "February 2020",
+   "optical": "2020-02-26",
+   "radar": "2020-02-27T17:49",
+   "orbit": 132,
+   "scored_km2": 1065,
+   "water_in_photo_km2": 41.6,
+   "scores": {
+    "Otsu split": {
+     "overlap": 0.066,
+     "right": 0.066,
+     "found": 0.986
+    },
+    "threshold": {
+     "overlap": 0.488,
+     "right": 0.935,
+     "found": 0.506
+    },
+    "before and after": {
+     "overlap": 0.617,
+     "right": 0.921,
+     "found": 0.652
+    },
+    "boosted trees": {
+     "overlap": 0.773,
+     "right": 0.91,
+     "found": 0.837
+    },
+    "U-Net": {
+     "overlap": 0.814,
+     "right": 0.883,
+     "found": 0.912
+    },
+    "U-Net, as shipped": {
+     "overlap": 0.817,
+     "right": 0.892,
+     "found": 0.906
+    }
+   },
+   "zones_cover": 0.436,
+   "flood_water_km2": 66.5,
+   "in_england_km2": 66.5,
+   "outlines": 65,
+   "recorded_km2": 98.0,
+   "inside_recorded": 0.851,
+   "outside_zones": 0.046,
+   "main_roads": 7,
+   "main_roads_m": 2180,
+   "longest_roads": {
+    "B1222": 1560,
+    "A1041": 180,
+    "A19": 180,
+    "A163": 120,
+    "A1237": 60
+   },
+   "postcodes": 139,
+   "people": 2720,
+   "in_england": 1.0,
+   "copernicus": {
+    "overlap": 0.177,
+    "right": 0.995,
+    "found": 0.177,
+    "water_it_declined": 0.05
+   }
+  },
+  "severn-2020": {
+   "flood": "February 2020",
+   "optical": "2020-02-29",
+   "radar": "2020-02-29T06:22",
+   "orbit": 154,
+   "scored_km2": 959,
+   "water_in_photo_km2": 5.4,
+   "scores": {
+    "Otsu split": {
+     "overlap": 0.011,
+     "right": 0.011,
+     "found": 0.995
+    },
+    "threshold": {
+     "overlap": 0.465,
+     "right": 0.671,
+     "found": 0.601
+    },
+    "before and after": {
+     "overlap": 0.65,
+     "right": 0.897,
+     "found": 0.702
+    },
+    "boosted trees": {
+     "overlap": 0.834,
+     "right": 0.969,
+     "found": 0.856
+    },
+    "U-Net": {
+     "overlap": 0.858,
+     "right": 0.968,
+     "found": 0.884
+    },
+    "U-Net, as shipped": {
+     "overlap": 0.84,
+     "right": 0.975,
+     "found": 0.858
+    }
+   },
+   "zones_cover": 0.09,
+   "flood_water_km2": 23.8,
+   "in_england_km2": 18.9,
+   "outlines": 0,
+   "recorded_km2": 0.0,
+   "inside_recorded": 0.0,
+   "outside_zones": 0.006,
+   "main_roads": 1,
+   "main_roads_m": 120,
+   "longest_roads": {
+    "B4380": 120
+   },
+   "postcodes": 11,
+   "people": 281,
+   "in_england": 0.98,
+   "copernicus": {
+    "overlap": 0.25,
+    "right": 0.992,
+    "found": 0.25,
+    "water_it_declined": 0.065
+   }
+  },
+  "trent-2020": {
+   "flood": "February 2020",
+   "optical": "2020-03-02",
+   "radar": "2020-03-01T06:14",
+   "orbit": 81,
+   "scored_km2": 1448,
+   "water_in_photo_km2": 18.0,
+   "scores": {
+    "Otsu split": {
+     "overlap": 0.012,
+     "right": 0.012,
+     "found": 1.0
+    },
+    "threshold": {
+     "overlap": 0.539,
+     "right": 0.771,
+     "found": 0.642
+    },
+    "before and after": {
+     "overlap": 0.614,
+     "right": 0.874,
+     "found": 0.674
+    },
+    "boosted trees": {
+     "overlap": 0.736,
+     "right": 0.925,
+     "found": 0.783
+    },
+    "U-Net": {
+     "overlap": 0.819,
+     "right": 0.937,
+     "found": 0.866
+    },
+    "U-Net, as shipped": {
+     "overlap": 0.808,
+     "right": 0.947,
+     "found": 0.846
+    }
+   },
+   "zones_cover": 0.199,
+   "flood_water_km2": 21.7,
+   "in_england_km2": 21.7,
+   "outlines": 8,
+   "recorded_km2": 1.1,
+   "inside_recorded": 0.0,
+   "outside_zones": 0.009,
+   "main_roads": 0,
+   "main_roads_m": 0,
+   "longest_roads": {},
+   "postcodes": 30,
+   "people": 628,
+   "in_england": 1.0,
+   "copernicus": {
+    "overlap": 0.389,
+    "right": 0.994,
+    "found": 0.39,
+    "water_it_declined": 0.032
+   }
+  },
+  "ouse-2023": {
+   "flood": "November 2023",
+   "optical": "2023-11-05",
+   "radar": "2023-11-05T06:15",
+   "orbit": 81,
+   "scored_km2": 651,
+   "water_in_photo_km2": 1.1,
+   "scores": {
+    "Otsu split": {
+     "overlap": 0.003,
+     "right": 0.003,
+     "found": 0.978
+    },
+    "threshold": {
+     "overlap": 0.272,
+     "right": 0.33,
+     "found": 0.607
+    },
+    "before and after": {
+     "overlap": 0.349,
+     "right": 0.691,
+     "found": 0.413
+    },
+    "boosted trees": {
+     "overlap": 0.609,
+     "right": 0.834,
+     "found": 0.693
+    },
+    "U-Net": {
+     "overlap": 0.573,
+     "right": 0.77,
+     "found": 0.691
+    },
+    "U-Net, as shipped": {
+     "overlap": 0.516,
+     "right": 0.801,
+     "found": 0.593
+    }
+   },
+   "zones_cover": 0.09,
+   "flood_water_km2": 4.9,
+   "in_england_km2": 4.9,
+   "outlines": 0,
+   "recorded_km2": 0.0,
+   "inside_recorded": 0.0,
+   "outside_zones": 0.042,
+   "main_roads": 1,
+   "main_roads_m": 80,
+   "longest_roads": {
+    "A41": 80
+   },
+   "postcodes": 37,
+   "people": 1494,
+   "in_england": 1.0,
+   "copernicus": {
+    "overlap": 0.052,
+    "right": 1.0,
+    "found": 0.052,
+    "water_it_declined": 0.029
+   }
+  },
+  "trent-2024": {
+   "flood": "January 2024",
+   "optical": "2024-01-09",
+   "radar": "2024-01-09T06:23",
+   "orbit": 154,
+   "scored_km2": 1488,
+   "water_in_photo_km2": 16.7,
+   "scores": {
+    "Otsu split": {
+     "overlap": 0.02,
+     "right": 0.02,
+     "found": 0.991
+    },
+    "threshold": {
+     "overlap": 0.597,
+     "right": 0.872,
+     "found": 0.654
+    },
+    "before and after": {
+     "overlap": 0.618,
+     "right": 0.726,
+     "found": 0.806
+    },
+    "boosted trees": {
+     "overlap": 0.582,
+     "right": 0.621,
+     "found": 0.902
+    },
+    "U-Net": {
+     "overlap": 0.746,
+     "right": 0.811,
+     "found": 0.903
+    },
+    "U-Net, as shipped": {
+     "overlap": 0.749,
+     "right": 0.832,
+     "found": 0.882
+    }
+   },
+   "zones_cover": 0.186,
+   "flood_water_km2": 32.6,
+   "in_england_km2": 32.6,
+   "outlines": 50,
+   "recorded_km2": 77.8,
+   "inside_recorded": 0.808,
+   "outside_zones": 0.016,
+   "main_roads": 5,
+   "main_roads_m": 620,
+   "longest_roads": {
+    "A57": 260,
+    "A617": 160,
+    "A6097": 100,
+    "A1133": 80,
+    "A156": 20
+   },
+   "postcodes": 59,
+   "people": 1122,
+   "in_england": 1.0,
+   "copernicus": {
+    "overlap": 0.659,
+    "right": 0.965,
+    "found": 0.675,
+    "water_it_declined": 0.031
+   }
+  },
+  "thames-2024": {
+   "flood": "January 2024",
+   "optical": "2024-01-09",
+   "radar": "2024-01-09T06:23",
+   "orbit": 154,
+   "scored_km2": 1155,
+   "water_in_photo_km2": 8.3,
+   "scores": {
+    "Otsu split": {
+     "overlap": 0.016,
+     "right": 0.016,
+     "found": 0.993
+    },
+    "threshold": {
+     "overlap": 0.392,
+     "right": 0.915,
+     "found": 0.407
+    },
+    "before and after": {
+     "overlap": 0.579,
+     "right": 0.898,
+     "found": 0.619
+    },
+    "boosted trees": {
+     "overlap": 0.755,
+     "right": 0.908,
+     "found": 0.817
+    },
+    "U-Net": {
+     "overlap": 0.811,
+     "right": 0.9,
+     "found": 0.892
+    },
+    "U-Net, as shipped": {
+     "overlap": 0.802,
+     "right": 0.91,
+     "found": 0.87
+    }
+   },
+   "zones_cover": 0.142,
+   "flood_water_km2": 51.9,
+   "in_england_km2": 51.9,
+   "outlines": 0,
+   "recorded_km2": 0.0,
+   "inside_recorded": 0.0,
+   "outside_zones": 0.008,
+   "main_roads": 3,
+   "main_roads_m": 460,
+   "longest_roads": {
+    "A415": 380,
+    "B4449": 60,
+    "A40": 20
+   },
+   "postcodes": 168,
+   "people": 4538,
+   "in_england": 1.0,
+   "copernicus": {
+    "overlap": 0.41,
+    "right": 0.951,
+    "found": 0.419,
+    "water_it_declined": 0.007
+   }
+  },
+  "avon-2024": {
+   "flood": "January 2024",
+   "optical": "2024-01-09",
+   "radar": "2024-01-09T06:23",
+   "orbit": 154,
+   "scored_km2": 1888,
+   "water_in_photo_km2": 29.2,
+   "scores": {
+    "Otsu split": {
+     "overlap": 0.016,
+     "right": 0.016,
+     "found": 1.0
+    },
+    "threshold": {
+     "overlap": 0.655,
+     "right": 0.896,
+     "found": 0.709
+    },
+    "before and after": {
+     "overlap": 0.796,
+     "right": 0.935,
+     "found": 0.842
+    },
+    "boosted trees": {
+     "overlap": 0.903,
+     "right": 0.945,
+     "found": 0.954
+    },
+    "U-Net": {
+     "overlap": 0.929,
+     "right": 0.953,
+     "found": 0.974
+    },
+    "U-Net, as shipped": {
+     "overlap": 0.927,
+     "right": 0.956,
+     "found": 0.969
+    }
+   },
+   "zones_cover": 0.134,
+   "flood_water_km2": 52.3,
+   "in_england_km2": 52.3,
+   "outlines": 0,
+   "recorded_km2": 0.0,
+   "inside_recorded": 0.0,
+   "outside_zones": 0.0,
+   "main_roads": 7,
+   "main_roads_m": 1220,
+   "longest_roads": {
+    "A38": 380,
+    "A4104": 260,
+    "B4213": 240,
+    "A417": 180,
+    "A4440": 100
+   },
+   "postcodes": 149,
+   "people": 3742,
+   "in_england": 1.0,
+   "copernicus": {
+    "overlap": 0.742,
+    "right": 0.986,
+    "found": 0.75,
+    "water_it_declined": 0.012
+   }
+  },
+  "nene-2024": {
+   "flood": "November 2024",
+   "optical": "2024-11-26",
+   "radar": "2024-11-26T17:50",
+   "orbit": 132,
+   "scored_km2": 1841,
+   "water_in_photo_km2": 18.0,
+   "scores": {
+    "Otsu split": {
+     "overlap": 0.027,
+     "right": 0.027,
+     "found": 0.935
+    },
+    "threshold": {
+     "overlap": 0.382,
+     "right": 0.609,
+     "found": 0.506
+    },
+    "before and after": {
+     "overlap": 0.373,
+     "right": 0.494,
+     "found": 0.604
+    },
+    "boosted trees": {
+     "overlap": 0.569,
+     "right": 0.751,
+     "found": 0.702
+    },
+    "U-Net": {
+     "overlap": 0.673,
+     "right": 0.862,
+     "found": 0.755
+    },
+    "U-Net, as shipped": {
+     "overlap": 0.66,
+     "right": 0.872,
+     "found": 0.731
+    }
+   },
+   "zones_cover": 0.146,
+   "flood_water_km2": 17.0,
+   "in_england_km2": 17.0,
+   "outlines": 0,
+   "recorded_km2": 0.0,
+   "inside_recorded": 0.0,
+   "outside_zones": 0.014,
+   "main_roads": 6,
+   "main_roads_m": 460,
+   "longest_roads": {
+    "B573": 200,
+    "A6": 80,
+    "A6003": 80,
+    "A605": 60,
+    "A14": 20
+   },
+   "postcodes": 51,
+   "people": 1096,
+   "in_england": 1.0,
+   "copernicus": {
+    "overlap": 0.148,
+    "right": 0.95,
+    "found": 0.149,
+    "water_it_declined": 0.04
+   }
+  }
+ },
+ "floods": 5,
+ "km2": 21000,
+ "layers": [
+  "VV now",
+  "VH now",
+  "VV drop",
+  "VH drop",
+  "height above the valley floor",
+  "slope"
+ ],
+ "cut": 0.65,
+ "least_ha": 1.0,
+ "unseen": {
+  "Otsu split": {
+   "overlap": 0.021,
+   "right": 0.021,
+   "found": 0.974,
+   "worst_flood": 0.003,
+   "best_flood": 0.035
+  },
+  "threshold": {
+   "overlap": 0.465,
+   "right": 0.701,
+   "found": 0.591,
+   "worst_flood": 0.272,
+   "best_flood": 0.598
+  },
+  "before and after": {
+   "overlap": 0.536,
+   "right": 0.755,
+   "found": 0.642,
+   "worst_flood": 0.349,
+   "best_flood": 0.702
+  },
+  "boosted trees": {
+   "overlap": 0.677,
+   "right": 0.826,
+   "found": 0.789,
+   "worst_flood": 0.569,
+   "best_flood": 0.768
+  },
+  "U-Net": {
+   "overlap": 0.734,
+   "right": 0.862,
+   "found": 0.826,
+   "worst_flood": 0.573,
+   "best_flood": 0.849
+  },
+  "U-Net, as shipped": {
+   "overlap": 0.716,
+   "right": 0.877,
+   "found": 0.79,
+   "worst_flood": 0.516,
+   "best_flood": 0.849
+  }
+ },
+ "unseen_with_unsure_ground_as_dry": {
+  "Otsu split": {
+   "overlap": 0.021,
+   "right": 0.021,
+   "found": 0.974,
+   "worst_flood": 0.003,
+   "best_flood": 0.035
+  },
+  "threshold": {
+   "overlap": 0.451,
+   "right": 0.673,
+   "found": 0.591,
+   "worst_flood": 0.251,
+   "best_flood": 0.579
+  },
+  "before and after": {
+   "overlap": 0.512,
+   "right": 0.708,
+   "found": 0.642,
+   "worst_flood": 0.326,
+   "best_flood": 0.651
+  },
+  "boosted trees": {
+   "overlap": 0.623,
+   "right": 0.745,
+   "found": 0.789,
+   "worst_flood": 0.522,
+   "best_flood": 0.757
+  },
+  "U-Net": {
+   "overlap": 0.662,
+   "right": 0.76,
+   "found": 0.826,
+   "worst_flood": 0.455,
+   "best_flood": 0.804
+  },
+  "U-Net, as shipped": {
+   "overlap": 0.653,
+   "right": 0.777,
+   "found": 0.79,
+   "worst_flood": 0.427,
+   "best_flood": 0.803
+  }
+ },
+ "shipped_with_unclassified_ground": {
+  "overlap": 0.675,
+  "right": 0.846,
+  "found": 0.767,
+  "worst_flood": 0.516,
+  "best_flood": 0.819
+ },
+ "copernicus": {
+  "overlap": 0.329,
+  "right": 0.976,
+  "found": 0.334,
+  "worst_flood": 0.052,
+  "best_flood": 0.665,
+  "layer": "flood",
+  "other_layer": 0.319,
+  "ours_on_the_same_ground": {
+   "overlap": 0.726,
+   "right": 0.88,
+   "found": 0.799,
+   "worst_flood": 0.528,
+   "best_flood": 0.856
+  },
+  "water_it_declined": 0.034,
+  "with_unsure_ground_as_dry": {
+   "overlap": 0.32,
+   "right": 0.948,
+   "found": 0.334,
+   "worst_flood": 0.052,
+   "best_flood": 0.632
+  }
+ },
+ "settings": {
+  "aire-2020": {
+   "threshold": -16.0,
+   "before and after": [
+    -15.0,
+    2
+   ],
+   "boosted trees": 0.95,
+   "U-Net": 0.85
+  },
+  "severn-2020": {
+   "threshold": -16.0,
+   "before and after": [
+    -15.0,
+    2
+   ],
+   "boosted trees": 0.95,
+   "U-Net": 0.85
+  },
+  "trent-2020": {
+   "threshold": -16.0,
+   "before and after": [
+    -15.0,
+    2
+   ],
+   "boosted trees": 0.95,
+   "U-Net": 0.85
+  },
+  "avon-2024": {
+   "threshold": -16.0,
+   "before and after": [
+    -14.5,
+    2.5
+   ],
+   "boosted trees": 0.9,
+   "U-Net": 0.65
+  },
+  "thames-2024": {
+   "threshold": -16.0,
+   "before and after": [
+    -14.5,
+    2.5
+   ],
+   "boosted trees": 0.9,
+   "U-Net": 0.65
+  },
+  "trent-2024": {
+   "threshold": -16.0,
+   "before and after": [
+    -14.5,
+    2.5
+   ],
+   "boosted trees": 0.9,
+   "U-Net": 0.65
+  },
+  "don-2019": {
+   "threshold": -16.0,
+   "before and after": [
+    -15.0,
+    2
+   ],
+   "boosted trees": 0.95,
+   "U-Net": 0.65
+  },
+  "ouse-2023": {
+   "threshold": -15.5,
+   "before and after": [
+    -15.0,
+    2.5
+   ],
+   "boosted trees": 0.95,
+   "U-Net": 0.6
+  },
+  "nene-2024": {
+   "threshold": -16.0,
+   "before and after": [
+    -15.0,
+    2
+   ],
+   "boosted trees": 0.95,
+   "U-Net": 0.6
+  }
+ },
+ "dry": {
+  "places": {
+   "don-2019": {
+    "day": "2023-02-19",
+    "U-Net, as shipped": 0.08,
+    "threshold": 0.96,
+    "before and after": 3.08,
+    "Otsu split": 665.27
+   },
+   "aire-2020": {
+    "day": "2023-02-17",
+    "U-Net, as shipped": 0.95,
+    "threshold": 3.02,
+    "before and after": 7.5,
+    "Otsu split": 725.36
+   },
+   "severn-2020": {
+    "day": "2023-02-19",
+    "U-Net, as shipped": 0.17,
+    "threshold": 10.64,
+    "before and after": 16.07,
+    "Otsu split": 634.17
+   },
+   "trent-2020": {
+    "day": "2023-02-14",
+    "U-Net, as shipped": 2.35,
+    "threshold": 19.01,
+    "before and after": 43.56,
+    "Otsu split": 728.29
+   },
+   "ouse-2023": {
+    "day": "2023-02-14",
+    "U-Net, as shipped": 0.03,
+    "threshold": 44.2,
+    "before and after": 45.52,
+    "Otsu split": 716.22
+   },
+   "trent-2024": {
+    "day": "2023-02-19",
+    "U-Net, as shipped": 0.0,
+    "threshold": 1.19,
+    "before and after": 5.25,
+    "Otsu split": 999.97
+   },
+   "thames-2024": {
+    "day": "2023-02-19",
+    "U-Net, as shipped": 0.04,
+    "threshold": 0.73,
+    "before and after": 10.52,
+    "Otsu split": 657.82
+   },
+   "avon-2024": {
+    "day": "2023-02-19",
+    "U-Net, as shipped": 0.01,
+    "threshold": 2.94,
+    "before and after": 15.95,
+    "Otsu split": 670.96
+   },
+   "nene-2024": {
+    "day": "2023-02-17",
+    "U-Net, as shipped": 0.44,
+    "threshold": 2.2,
+    "before and after": 11.26,
+    "Otsu split": 999.98
+   }
+  },
+  "km2_wrongly_mapped_per_1000": {
+   "U-Net, as shipped": 0.5,
+   "threshold": 9.4,
+   "before and after": 17.6,
+   "Otsu split": 755.3
+  }
+ },
+ "summer": {
+  "places": {
+   "don-2019": {
+    "day": "2025-07-02",
+    "U-Net, as shipped": 0.4,
+    "threshold": 3.27,
+    "before and after": 11.02,
+    "Otsu split": 611.48
+   },
+   "aire-2020": {
+    "day": "2025-07-06",
+    "U-Net, as shipped": 1.43,
+    "threshold": 4.58,
+    "before and after": 12.48,
+    "Otsu split": 601.57
+   },
+   "severn-2020": {
+    "day": "2025-07-02",
+    "U-Net, as shipped": 0.07,
+    "threshold": 32.87,
+    "before and after": 62.27,
+    "Otsu split": 658.81
+   },
+   "trent-2020": {
+    "day": "2025-07-03",
+    "U-Net, as shipped": 19.04,
+    "threshold": 63.34,
+    "before and after": 116.94,
+    "Otsu split": 712.38
+   },
+   "ouse-2023": {
+    "day": "2025-07-03",
+    "U-Net, as shipped": 5.9,
+    "threshold": 131.29,
+    "before and after": 63.45,
+    "Otsu split": 740.97
+   },
+   "trent-2024": {
+    "day": "2025-07-02",
+    "U-Net, as shipped": 0.24,
+    "threshold": 8.47,
+    "before and after": 34.44,
+    "Otsu split": 691.54
+   },
+   "thames-2024": {
+    "day": "2025-07-02",
+    "U-Net, as shipped": 0.03,
+    "threshold": 11.9,
+    "before and after": 46.39,
+    "Otsu split": 715.76
+   },
+   "avon-2024": {
+    "day": "2025-07-02",
+    "U-Net, as shipped": 0.09,
+    "threshold": 21.41,
+    "before and after": 47.45,
+    "Otsu split": 720.97
+   },
+   "nene-2024": {
+    "day": "2025-07-06",
+    "U-Net, as shipped": 0.26,
+    "threshold": 2.25,
+    "before and after": 7.91,
+    "Otsu split": 658.01
+   }
+  },
+  "km2_wrongly_mapped_per_1000": {
+   "U-Net, as shipped": 3.1,
+   "threshold": 31.0,
+   "before and after": 44.7,
+   "Otsu split": 679.1
+  }
+ },
+ "records": {
+  "places_with_no_outline": [
+   "severn-2020",
+   "ouse-2023",
+   "thames-2024",
+   "avon-2024",
+   "nene-2024"
+  ],
+  "water_there_km2": 145.0,
+  "water_all_km2": 289.7,
+  "outside_records": 0.676,
+  "outside_zones": 0.018,
+  "inside_where_there_are_outlines": 0.649
+ },
+ "exam": {
+  "york-2022": {
+   "flood": "February 2022",
+   "optical": "2022-02-25",
+   "radar": "2022-02-24T06:22",
+   "orbit": 154,
+   "scored_km2": 1619,
+   "water_in_photo_km2": 1.7,
+   "mapped_where_compared_km2": 4.2,
+   "with_unsure_ground_as_dry": {
+    "overlap": 0.225,
+    "right": 0.247,
+    "found": 0.717
+   },
+   "scores": {
+    "Otsu split": {
+     "overlap": 0.002,
+     "right": 0.002,
+     "found": 0.99
+    },
+    "threshold": {
+     "overlap": 0.225,
+     "right": 0.283,
+     "found": 0.523
+    },
+    "before and after": {
+     "overlap": 0.22,
+     "right": 0.247,
+     "found": 0.668
+    },
+    "boosted trees": {
+     "overlap": 0.226,
+     "right": 0.262,
+     "found": 0.624
+    },
+    "U-Net, as shipped": {
+     "overlap": 0.262,
+     "right": 0.292,
+     "found": 0.717
+    }
+   },
+   "copernicus": {
+    "overlap": 0.291,
+    "right": 0.421,
+    "found": 0.486,
+    "ours_on_the_same_ground": {
+     "overlap": 0.267,
+     "right": 0.297,
+     "found": 0.723
+    }
+   },
+   "zones_cover": 0.16,
+   "flood_water_km2": 9.1,
+   "in_england_km2": 9.1,
+   "outlines": 2,
+   "recorded_km2": 0.0,
+   "inside_recorded": 0.0,
+   "outside_zones": 0.003,
+   "main_roads": 0,
+   "main_roads_m": 0,
+   "longest_roads": {},
+   "postcodes": 12,
+   "people": 200,
+   "in_england": 1.0
+  },
+  "somerset-2023": {
+   "flood": "January 2023",
+   "optical": "2023-01-21",
+   "radar": "2023-01-22T18:06",
+   "orbit": 103,
+   "scored_km2": 827,
+   "water_in_photo_km2": 58.6,
+   "mapped_where_compared_km2": 56.3,
+   "with_unsure_ground_as_dry": {
+    "overlap": 0.743,
+    "right": 0.812,
+    "found": 0.897
+   },
+   "scores": {
+    "Otsu split": {
+     "overlap": 0.668,
+     "right": 0.71,
+     "found": 0.918
+    },
+    "threshold": {
+     "overlap": 0.788,
+     "right": 0.893,
+     "found": 0.87
+    },
+    "before and after": {
+     "overlap": 0.78,
+     "right": 0.86,
+     "found": 0.893
+    },
+    "boosted trees": {
+     "overlap": 0.82,
+     "right": 0.887,
+     "found": 0.915
+    },
+    "U-Net, as shipped": {
+     "overlap": 0.844,
+     "right": 0.934,
+     "found": 0.897
+    }
+   },
+   "copernicus": {
+    "overlap": 0.583,
+    "right": 0.99,
+    "found": 0.587,
+    "ours_on_the_same_ground": {
+     "overlap": 0.853,
+     "right": 0.938,
+     "found": 0.904
+    }
+   },
+   "zones_cover": 0.502,
+   "flood_water_km2": 64.9,
+   "in_england_km2": 64.9,
+   "outlines": 0,
+   "recorded_km2": 0.0,
+   "inside_recorded": 0.0,
+   "outside_zones": 0.0,
+   "main_roads": 2,
+   "main_roads_m": 1840,
+   "longest_roads": {
+    "A361": 1600,
+    "A372": 240
+   },
+   "postcodes": 52,
+   "people": 809,
+   "in_england": 0.98
+  }
+ }
+}

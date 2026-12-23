@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it."
+title: "flood-radar-england: open flood water from satellite radar, checked against the official record"
+authors:
+  - name: "Air & Flood Consultants"
+version: 0.1.0
+date-released: 2026-12-23
+license: Apache-2.0
+repository-code: "https://github.com/air-and-flood-consultants/flood-radar-england"
+keywords: [flood, sentinel-1, radar, england, u-net, mcp, open-data]

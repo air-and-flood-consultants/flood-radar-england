@@ -1,0 +1,114 @@
+"""Write docs/index.html and the map pictures in docs/maps, from results/metrics.json and the maps evaluate.py saved.
+
+    python scripts/make_map.py --raw <folder>
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
+from fetch_scenes import EXAM, SCENES  # noqa: E402
+from page import bars, legend, render, table  # noqa: E402
+
+NAMES = {
+    "don-2019": "River Don, Doncaster and Fishlake", "aire-2020": "River Aire, Leeds to Selby", "severn-2020": "River Severn, Shrewsbury", "trent-2020": "River Trent, Newark",
+    "ouse-2023": "Great Ouse, Buckingham to Milton Keynes", "trent-2024": "River Trent, Nottingham and Newark", "thames-2024": "River Thames, Oxford", "avon-2024": "Rivers Severn and Avon, Tewkesbury and Worcester", "nene-2024": "River Nene, Wellingborough to Peterborough",
+    "york-2022": "Rivers Ouse and Swale, north of York", "somerset-2023": "Somerset Levels",
+}
+COLOURS = {"new": "#f47230", "both": "#257de0", "old": "#3d4650"}
+KEY = [(COLOURS["new"], "seen by radar, not in the official record"), (COLOURS["both"], "seen by radar, and in the official record"), (COLOURS["old"], "in the official record, not open water when the radar passed")]
+
+
+def picture(ours, recorded, box, path):
+    """One map as a see-through PNG in the web's own projection. Returns its corners as latitude and longitude."""
+    import rasterio
+    from PIL import Image
+    from rasterio.transform import array_bounds, from_origin
+    from rasterio.warp import Resampling, calculate_default_transform, reproject, transform_bounds
+
+    k = (np.where(ours & recorded, 2, np.where(ours, 1, np.where(recorded, 3, 0)))).astype(np.uint8)
+    here = from_origin(box[0], box[3], 20, 20)
+    there, w, h = calculate_default_transform("EPSG:27700", "EPSG:3857", k.shape[1], k.shape[0], *box, resolution=36)
+    out = np.zeros((h, w), np.uint8)
+    reproject(k, out, src_transform=here, src_crs="EPSG:27700", dst_transform=there, dst_crs="EPSG:3857", resampling=Resampling.nearest)
+    im = Image.fromarray(out, "P")
+    rgb = [0, 0, 0] + [int(COLOURS[c][i : i + 2], 16) for c in ("new", "both", "old") for i in (1, 3, 5)]
+    im.putpalette(rgb + [0] * (768 - len(rgb)))
+    im.save(path, transparency=0, optimize=True)
+    west, south, east, north = transform_bounds("EPSG:3857", "EPSG:4326", *array_bounds(h, w, there))
+    assert rasterio
+    return [[round(south, 5), round(west, 5)], [round(north, 5), round(east, 5)]]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--raw", required=True, type=Path)
+    a = ap.parse_args()
+    m = json.loads((ROOT / "results/metrics.json").read_text())
+    (ROOT / "docs/maps").mkdir(parents=True, exist_ok=True)
+    data, met, scores = [], [], []
+    for name, p in (m["places"] | (m["exam"] or {})).items():
+        z = np.load(a.raw / f"flood/maps/{name}.npz")
+        km = (SCENES | EXAM)[name][1]
+        corners = picture(z["ours"], z["recorded"], tuple(v * 1000 for v in km), ROOT / f"docs/maps/{name}.png")
+        s = p["scores"]["U-Net, as shipped"]
+        data.append(dict(id=name, name=NAMES[name], box=corners, facts={
+            "Flood": p["flood"], "Radar passed": p["radar"].replace("T", " ") + " UTC", "Open flood water": f"{p['flood_water_km2']} km²", "On the official record": f"{100 * p['inside_recorded']:.0f}%, in {p['outlines']} outlines" if p["outlines"] else "no outline for this flood",
+            "Main roads meeting water": f"{p['main_roads_m'] / 1000:.1f} km", "Residents within 100 m": f"{p['people']:,}", "Overlap with a satellite photo": f"{100 * s['overlap']:.0f}%",
+        }))
+        where = f"{NAMES[name].removeprefix('Rivers ').removeprefix('River ')}, {p['flood']}"
+        met.append([where, p["flood_water_km2"], p["outlines"] or "none", f"{100 * p['inside_recorded']:.0f}%" if p["outlines"] else "", f"{p['main_roads_m'] / 1000:.1f}", f"{p['people']:,}"])
+        scores.append([where, *(f"{100 * p['scores'][k]['overlap']:.0f}%" for k in ("threshold", "before and after", "boosted trees", "U-Net, as shipped")), f"{100 * p['copernicus']['overlap']:.0f}%"])
+    first = next(i for i, d in enumerate(data) if d["id"] == "avon-2024")
+    js = f"""
+const box=document.getElementById('facts');let pic=null;
+const show=i=>{{const p=DATA[i];if(pic)map.removeLayer(pic);pic=L.imageOverlay('maps/'+p.id+'.png',p.box,{{opacity:.8,alt:'Flood map of '+p.name}}).addTo(map);map.fitBounds(p.box,{{animate:false}});
+box.innerHTML=tip(p.facts).replaceAll('<br>',' &nbsp;·&nbsp; ')}};
+document.getElementById('go').addEventListener('change',e=>show(+e.target.value));show({first});
+"""
+    choose = "".join(f'<option value="{i}"{" selected" if i == first else ""}>{d["name"]}, {d["facts"]["Flood"]}</option>' for i, d in enumerate(data))
+    u, c, r = m["unseen"], m["copernicus"], m["records"]
+    page = render(
+        title="What was under water? Radar maps of England's floods, checked against the official record",
+        lede="Satellite radar sees through cloud and at night. A small neural network, tested on floods it had not seen, turns it into a map of open flood water. "
+        'Radar cannot see water between buildings or under trees, so dry on this map does not mean dry on the day. See <a href="https://github.com/air-and-flood-consultants/flood-radar-england#limits">the limits</a> '
+        'and <a href="https://github.com/air-and-flood-consultants/flood-radar-england/blob/main/docs/METHOD.md">the method</a>.'
+        f'</p><p class="lede" style="max-width:none"><label>Flood <select id="go" style="font:inherit;padding:4px 8px;max-width:100%">{choose}</select></label><br><span id="facts" style="font-size:14px"></span>',
+        tiles=[
+            (f"{100 * u['U-Net, as shipped']['overlap']:.0f}%", f"overlap with satellite photos on floods the network had not seen. The best simple rule reached {100 * max(u[k]['overlap'] for k in ('Otsu split', 'threshold', 'before and after')):.0f}%"),
+            (f"{r['water_there_km2']:.0f} km²", f"of open flood water in {len(r['places_with_no_outline'])} places where England's open flood record has no outline for that flood"),
+            ("Under a minute", "to map a 10 km square around any inland postcode in England yourself. The radar archive starts in October 2014"),
+        ],
+        data=data,
+        map_js=js,
+        legend_html=legend(KEY),
+        body="<h2>What the water met</h2><p class=\"lede\">Eleven places in seven floods. A road on a bridge or bank above the water counts too. Residents are those of postcodes within 100 m. Rural postcodes are large, so not all of them live beside the water. Outlines are the Environment Agency's for that flood.</p>"
+        + table(["Place and flood", "Water, km²", "Outlines", "Inside them", "Main roads, km", "Residents"], met)
+        + f"<h2>Which method maps an unseen flood best?</h2><p class='lede'>Overlap with a satellite photo from the same day or the day either side, averaged over five floods. Longer is better. Ground the photo could not settle, such as wet mud, is left out. If it all counts as dry, this map scores {100 * m['unseen_with_unsure_ground_as_dry']['U-Net, as shipped']['overlap']:.0f}%.</p>"
+        + bars([
+            ("Split the picture in two (Otsu)", u["Otsu split"]["overlap"], True), ("Copernicus flood service", c["overlap"], True), ("Darker than a threshold", u["threshold"]["overlap"], True), ("Darker than usual", u["before and after"]["overlap"], True),
+            ("Boosted trees", u["boosted trees"]["overlap"], True), ("U-Net (this map)", u["U-Net, as shipped"]["overlap"], False),
+        ])
+        + "<h2>Place by place</h2><p class=\"lede\">Overlap is the water both agree on as a share of the water either shows. The last two places were an exam, opened after every choice was made. North of York the photo was taken 29 hours after the radar, while the water was going down.</p>"
+        + table(["Place and flood", "Threshold", "Darker than usual", "Boosted trees", "This map", "Copernicus"], scores),
+        footer="A first look from open data, not a flood survey or a flood risk assessment. Contains modified Copernicus Sentinel data 2017 to 2025. Heights: Copernicus DEM, produced using Copernicus WorldDEM-30 &copy; DLR e.V. 2010-2014 and "
+        "&copy; Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. Land cover: &copy; ESA WorldCover project 2021. &copy; Environment Agency copyright and/or database right 2026. All rights reserved. "
+        "Contains OS data &copy; Crown copyright and database right 2026. Contains Royal Mail data &copy; Royal Mail copyright and database right 2026. Source: Office for National Statistics licensed under the Open Government Licence v3.0. "
+        "Built by Air &amp; Flood Consultants. Code: Apache 2.0.",
+        centre=(52.1, -2.1),
+        zoom=10,
+    )
+    (ROOT / "docs/index.html").write_text(page)
+    print(f"docs/index.html {len(page) / 1e3:.0f} kB, pictures {sum(f.stat().st_size for f in (ROOT / 'docs/maps').glob('*.png')) / 1e6:.1f} MB")
+
+
+if __name__ == "__main__":
+    main()
