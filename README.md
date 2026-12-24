@@ -9,8 +9,9 @@ Give this tool a postcode in England and a date. It maps the open flood water on
 many people live beside it, and checks how much of it is in the Environment Agency's open flood record.
 
 **How far to trust it: less on later floods than in our first test.** On floods of winter 2025/26, which came after it was built, its map and a
-satellite photo overlapped by **56%, not 72%**. By place it ran from 32% to 77%. It can miss water on land that floods most winters.
-[See the later test](#does-it-still-work-on-later-floods).
+satellite photo overlapped by **56%, not 72%**. At the five places scored it ran from 32% to 77%. With the five places of little water counted too,
+it is 42%. Do not lean on it for a small flood: at those five, only 36% of the water it mapped was water in the photo. It can also miss water on land that
+floods most winters. [See the later test](#does-it-still-work-on-later-floods).
 
 - A **flood risk officer** at a county or unitary council uses it for a flood investigation (a section 19 report), or to add a missing outline.
 - An **emergency planner** asks which main roads met water.
@@ -58,11 +59,13 @@ These scores leave out ground that the photo could not settle, such as wet mud a
 ## Does it still work on later floods?
 
 Less well. The first test used floods of 2019 to 2024. We wanted to know about floods that came after the tool was built, so we
-[fixed a rule for choosing them](docs/METHOD.md#a-later-winter) before we opened any picture of winter 2025/26. The rule took the ten 50 km squares with
-the most river gauges running high and a clear photo within a day of the radar. [Every square is listed](docs/WINTER_FLOODS.md), with the reason it was
-taken or dropped. We changed nothing in the network.
+[fixed a rule for choosing them](docs/METHOD.md#a-later-winter) before we opened any picture of winter 2025/26. We took the ten 50 km squares with
+the largest share of their river gauges running high and a clear photo within a day of the radar. (The rule said "the most gauges". Our program
+ranked by share. A count would have picked five other squares, which we have not tested.) [Every square is listed](docs/WINTER_FLOODS.md), with the
+reason it was taken or dropped. We changed nothing in the network.
 
-In five of the ten places the photo showed under 1 square km of flood water, too little to score fairly. The other five, in three floods, gave this:
+In five of the ten places the photo showed under 1 square km of flood water, too little to score fairly. The rule left them out in advance.
+The other five, in three floods, gave this:
 
 | Method, winter 2025/26 | Overlap | Share of its water that was right | Share of the water it found |
 |---|---|---|---|
@@ -74,12 +77,17 @@ In five of the ten places the photo showed under 1 square km of flood water, too
 | Copernicus, all open water | 51% | 78% | 59% |
 | **U-Net, tidied up (used here)** | **56%** | **82%** | **64%** |
 
-- **It still came first on average, but we cannot be sure it is better than the plain threshold or the Copernicus service.** With only five places, its lead over the threshold could be anywhere from 6 points behind to 29 points
-  ahead. The threshold did better in the Fens and in Dorset.
-- **The worst place was the Fens, with 32%.** The Ouse Washes looked like open water in the winters before as well. The map looks for change, so it missed most of the
+- **With the five places of little water counted too, our 56% is 42%**, from 0% to 77% by place. At those five, added together, only 36% of the water it
+  mapped was water in the photo (0.76 of 2.12 square km). Some of the photos were up to 31 hours from the radar, which may explain part of it.
+- **It still came first on average, but we cannot be sure it is better than the plain threshold or the Copernicus service.** Where each place counts
+  once, its lead over the threshold could be anywhere from 6 points behind to 29 points ahead. The threshold did better in the Fens and in Dorset.
+  If every square km counts once, the Fens hold most of the water, and our map comes behind: 40%, against 46% for the threshold and 53% for
+  Copernicus, all open water.
+- **The worst of the five was the Fens, with 32%.** The Ouse Washes looked like open water in the winters before as well. The map looks for change, so it missed most of the
   water there. The same network finds 71% of it if we paint that ground dry in
   the pictures of other winters, and 1% as it was. Rougher water on the day made it worse. The tool now warns you where the ground looked like open water in other years too.
-- **The other places also scored lower**, so the Fens are only a small part of the reason. [METHOD](docs/METHOD.md#a-later-winter) goes through them.
+- **The Fens are only a small part of the reason.** Without them the figure would be 58%. Kent and Dorset scored 40% each. The Teme scored 77% and the
+  Witham 76%, as good as the average place in the first test. [METHOD](docs/METHOD.md#a-later-winter) goes through them.
 - If ground the photo could not settle counts as dry, our map scores 52%, 73% and 64%.
 
 ## Use it
@@ -181,6 +189,8 @@ If you know of one, please open an issue and we will link to it.
   does not mean that nobody was flooded.
 - **It shows the moment the satellite passed.** That can be hours or days from the peak. From January 2022 to spring 2025 only one satellite was
   working, and gaps of several days are normal.
+- **It is weak on small floods.** Where the photo showed under 1 square km of water in a 50 km square, about two thirds of what it mapped, added over
+  five places, was not water in the photo.
 - **It can miss water on land that floods most winters**, such as the Ouse Washes. It compares the picture with the same weeks of other years. The tool gives a
   warning where the ground looked like open water then too. That can also be tarmac or smooth bare ground.
 - **Not only floods look dark.** Frozen or very smooth wet ground can pass for water.

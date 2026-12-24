@@ -1971,6 +1971,31 @@
     "best_flood": 0.678
    }
   },
+  "little_water_added_together": {
+   "overlap": 0.191,
+   "right": 0.358,
+   "found": 0.291,
+   "places": 5,
+   "mapped_and_right_km2": 0.76,
+   "mapped_km2": 2.12,
+   "in_photo_km2": 2.61
+  },
+  "overlap_with_another_least_water": {
+   "0.5": 0.422,
+   "0.75": 0.422,
+   "1.0": 0.561,
+   "1.5": 0.461,
+   "2.0": 0.456
+  },
+  "every_square_km_once": {
+   "Otsu split": 0.007,
+   "threshold": 0.461,
+   "before and after": 0.315,
+   "boosted trees": 0.367,
+   "U-Net, as shipped": 0.402,
+   "copernicus flood": 0.311,
+   "copernicus water": 0.533
+  },
   "by_place": {
    "Otsu split": {
     "overlap": 0.007,

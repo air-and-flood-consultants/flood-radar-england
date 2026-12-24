@@ -443,11 +443,16 @@ def test_the_later_floods_are_the_ones_the_rule_picks():
         fits = sorted((p for p in s["pairs"] if p["fits"]), key=lambda p: (p["days_apart"], -p["gauges_high"], -p["clear_new_ground_km2"]))
         assert bool(fits) == ("best" in s) and ("why" in s) != bool(s.get("chosen"))
         if fits:
-            assert s["best"] == fits[0]
+            assert s["best"] == fits[0] | {k: s["best"][k] for k in ("gauges_that_ran_high", "gauges_known")}
             best[tuple(s["square"])] = fits[0]
     first = sorted(best, key=lambda k: (-best[k]["gauges_high"], -best[k]["clear_new_ground_km2"]))[: rule["most_places"]]
     assert set(first) == {tuple(s["square"]) for s in CHOICE["squares"] if s.get("chosen")}
+    count = lambda s: (-s["best"]["gauges_that_ran_high"], -s["best"]["gauges_high"], -s["best"]["clear_new_ground_km2"])  # noqa: E731
+    by_number = {tuple(s["square"]) for s in sorted((s for s in CHOICE["squares"] if "best" in s), key=count)[: rule["most_places"]]}
+    assert by_number == {tuple(s["square"]) for s in CHOICE["squares"] if s.get("a_count_would_pick")} and len(by_number & set(first)) == 5
+    assert all(round(b["gauges_that_ran_high"] / b["gauges_known"], 3) == b["gauges_high"] for b in (s["best"] for s in CHOICE["squares"] if "best" in s))
     places = _scripts("fetch_scenes").WINTER
+    assert {n for n, v in places.items() if WINTER["places"][n]["in_the_score"] and v[1] not in by_number} == {"fens-2026", "teme-2026", "stour-2026"}
     assert {(km, photo, day, orbit) for _, km, photo, day, orbit in places.values()} == {(k, best[k]["photo"], best[k]["radar"][:10], best[k]["orbit"]) for k in first}
     assert set(WINTER["places"]) == set(places) and all(WINTER["places"][n]["radar"] == best[v[1]]["radar"] for n, v in places.items())
     assert min(p["radar"] for p in WINTER["places"].values()) > max(p["radar"] for p in METRICS["places"].values())
@@ -481,6 +486,40 @@ def test_the_averages_of_the_later_winter_add_up():
     for k, v in WINTER["by_place"].items():
         each = [p["scores"][k]["overlap"] for p in counted.values()]
         assert abs(np.mean(each) - v["overlap"]) < 0.001 and v["worst"] == min(each) and v["best"] == max(each)
+
+
+def test_the_places_of_little_water_are_told_beside_the_score(valley, capsys):
+    few, ours = WINTER["little_water_added_together"], "U-Net, as shipped"
+    left = [p for p in WINTER["places"].values() if not p["in_the_score"]]
+    assert few["places"] == len(left) == 5 and abs(few["in_photo_km2"] - sum(p["water_in_photo_km2"] for p in left)) < 0.05 and abs(few["mapped_km2"] - sum(p["mapped_where_compared_km2"] for p in left)) < 0.05
+    every, right, hours = pct(WINTER["by_flood_every_place"][ours]["overlap"]), pct(few["right"]), max(p["hours_apart"] for p in left)
+    said = tool.flood_map("GL20 5TT", "2024-01-09", km=4)["how_good"]
+    for words in (f"satellite photo was {pct(later(ours)['overlap'])}.", f"it was {pct(METRICS['unseen'][ours]['overlap'])}.", f"counted too, it is {every}.", f"only {right} of the water it mapped was water in the photo", f"up to {hours} hours"):
+        assert words in said, words
+    cli.main(["tests"])
+    assert f"counted too, the overlap is {every}." in capsys.readouterr().out
+    readme, method = (" ".join((ROOT / f).read_text(encoding="utf-8").split()).replace("*", "") for f in ("README.md", "docs/METHOD.md"))
+    top, part = readme.split("## What we found")[0], readme.split("## Does it still work")[1].split(" ## ")[0]
+    assert f"counted too, it is {every}." in top and f"only {right} of the water it mapped was water in the photo" in top
+    place, scores = WINTER["by_place_every_place"][ours], {n: pct(p["scores"][ours]["overlap"]) for n, p in WINTER["places"].items()}
+    once = {k: pct(v) for k, v in WINTER["every_square_km_once"].items()}
+    assert scores["rother-2026"] == scores["stour-2026"]
+    for words in (
+        f"our {pct(later(ours)['overlap'])} is {every}, from {pct(place['worst'])} to {pct(place['best'])} by place", f"({few['mapped_and_right_km2']} of {few['mapped_km2']} square km)", f"up to {hours} hours from the radar", f"our map comes behind: {once[ours]}, against {once['threshold']} for the threshold and {once['copernicus water']} for",
+        f"Without them the figure would be {pct(WINTER['leaving_one_place_out']['fens-2026'][ours])}. Kent and Dorset scored {scores['rother-2026']} each. The Teme scored {scores['teme-2026']} and the Witham {scores['witham-2026']}",
+    ):
+        assert words in part, words
+    cut = {k: pct(v) for k, v in WINTER["overlap_with_another_least_water"].items()}
+    assert cut["0.5"] == cut["0.75"] and cut["1.5"] == cut["2.0"] and cut["1.0"] == max(cut.values())
+    for words in (
+        f"the map showed {few['mapped_km2']} square km of water and {few['mapped_and_right_km2']} of that, {right}, was", f"It found {pct(few['found'])} of the {few['in_photo_km2']} square km there. Their overlap is {pct(few['overlap'])}.",
+        f"the figure is {cut['0.5']}, at 1.5 or 2 it is {cut['1.5']}.", f"our map has {once[ours]}, the threshold {once['threshold']} and the Copernicus layer of all open water {once['copernicus water']}",
+    ):
+        assert words in method, words
+
+
+def test_the_build_step_that_saves_the_gauges_has_what_it_needs():
+    assert "pyarrow" in next(x for x in (ROOT / "pyproject.toml").read_text(encoding="utf-8").splitlines() if x.startswith("build ="))
 
 
 SAID = (("Split the picture", "Otsu split", "Otsu split"), ("Darker than usual", "Before and after", "before and after"), ("Copernicus, flood layer", "Copernicus, flood layer", "flood"), ("Darker than a", "Threshold", "threshold"), ("Boosted trees", "Boosted trees", "boosted trees"), ("Copernicus, all", "Copernicus, all", "water"), ("U-Net, tidied", "U-Net as shipped", "U-Net, as shipped"))
@@ -555,7 +594,7 @@ def test_the_tool_and_the_page_quote_the_results():
     assert t["shipped"]["overlap_pct"] == round(100 * METRICS["unseen"]["U-Net, as shipped"]["overlap"]) and t["shipped"]["floods"] == METRICS["floods"] == 5
     page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
     assert pct(METRICS["unseen"]["U-Net, as shipped"]["overlap"]) in page and f"{METRICS['records']['water_there_km2']:.0f} km²" in page
-    assert f"<b>{pct(WINTER['by_flood']['U-Net, as shipped']['overlap'])}</b>" in page
+    assert f"<b>{pct(WINTER['by_flood']['U-Net, as shipped']['overlap'])}</b>" in page and page.count(f"places of little water counted too, it is {pct(WINTER['by_flood_every_place']['U-Net, as shipped']['overlap'])}") == 2
     assert all((ROOT / f"docs/maps/{n}.png").exists() for n in METRICS["places"] | METRICS["exam"] | WINTER["places"])
 
 

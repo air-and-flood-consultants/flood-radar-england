@@ -157,7 +157,13 @@ most 8% did.
    but it is listed with what was mapped, and we give the average with it counted too.
 9. If fewer than three places qualify, there is no test.
 
-**What the rule picked.** It looked at 43 squares. 33 fitted, and the ten with the most gauges running high were taken. [Every square is
+**Where the program and the rule differ.** The rule above stands as we saved it. Steps 5 and 6 say "the most gauges running high". The program ranked by the share
+of a square's gauges that ran high, not by their number, and we saw this only after the scores were known. By number, five of the ten squares would be
+the same and five would be others: two in Devon and Cornwall, one around Sheffield and Derby, one around Northampton and one in Hampshire and
+Wiltshire. Of the five places in the main figure, the Fens, the Teme and Dorset would not have been picked. We have not tested the five others, so
+we do not know what they would have scored.
+
+**What we took.** The program looked at 43 squares. 33 fitted, and the ten with the largest share of their gauges running high were taken. [Every square is
 listed](WINTER_FLOODS.md), with its day and the reason it was taken or dropped. Five of the ten had at least 1 square km of flood water in the photo.
 They are the main figure: three floods, in January, February and March 2026. Some of the ten squares overlap boxes the network learned from, and that part is not scored. A strip 5 km wide at the western edge of the Dorset square was in the exam of
 January 2023, so that part is a new date and not a new place. Many gauges running high did not always mean much open water on the day of a clear photo.
@@ -183,7 +189,12 @@ The two Copernicus layers are scored only where the service says it can tell. On
   the before and after rule, the trees and the Copernicus flood layer did.
 - **It rests on few places.** If one place is left out, whichever it is, the figure is from 46% to 62%. March is a single place with 1.4 square km of water.
 - With unsure ground counted as dry, our map scores 52%, 73% and 64%.
-- With the five places of too little water counted too, it is 42% by flood and 35% by place. An overlap on so little water is mostly chance.
+- **With the five places of too little water counted too, it is 42% by flood and 35% by place**, from 0% to 77%. At those five, added together, the map showed 2.12 square km of water
+  and 0.76 of that, 36%, was water in the photo. It found 29% of the 2.61 square km there. Their overlap is 19%. An overlap on so little water is partly chance, and the Cheshire
+  photo was taken 31 hours from the radar, but nobody should lean on the map for a small flood.
+- **The cut-off of 1 square km matters, and it gives the highest figure of those we tried.** With the least water at 0.5 or 0.75 square km the figure is 42%, at 1.5 or 2 it is 46%. We fixed 1 square km
+  before we opened any picture, so it stays.
+- **The Fens hold most of the water.** If every square km counts once over the five places, our map has 40%, the threshold 46% and the Copernicus layer of all open water 53%.
 
 **Place by place.** Water is in square km, on the ground that was compared. The last six columns are overlaps. The first five places are in the main figure.
 

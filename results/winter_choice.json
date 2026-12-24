@@ -209,10 +209,13 @@
     "gauges_high": 0.889,
     "clear_new_ground_km2": 1933,
     "snow": 0.0016,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 24,
+    "gauges_known": 27
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": true
   },
   {
    "square": [
@@ -646,10 +649,13 @@
     "gauges_high": 0.889,
     "clear_new_ground_km2": 2066,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 16,
+    "gauges_known": 18
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": true
   },
   {
    "square": [
@@ -873,10 +879,13 @@
     "gauges_high": 0.706,
     "clear_new_ground_km2": 973,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 12,
+    "gauges_known": 17
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -1120,10 +1129,13 @@
     "gauges_high": 0.765,
     "clear_new_ground_km2": 2343,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 13,
+    "gauges_known": 17
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -1307,9 +1319,12 @@
     "gauges_high": 0.933,
     "clear_new_ground_km2": 2294,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 14,
+    "gauges_known": 15
    },
-   "chosen": true
+   "chosen": true,
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -1533,10 +1548,13 @@
     "gauges_high": 0.719,
     "clear_new_ground_km2": 1636,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 23,
+    "gauges_known": 32
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": true
   },
   {
    "square": [
@@ -1840,10 +1858,13 @@
     "gauges_high": 0.583,
     "clear_new_ground_km2": 1364,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 14,
+    "gauges_known": 24
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -2047,10 +2068,13 @@
     "gauges_high": 0.5,
     "clear_new_ground_km2": 2244,
     "snow": 0.0005,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 11,
+    "gauges_known": 22
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -2314,9 +2338,12 @@
     "gauges_high": 0.897,
     "clear_new_ground_km2": 960,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 26,
+    "gauges_known": 29
    },
-   "chosen": true
+   "chosen": true,
+   "a_count_would_pick": true
   },
   {
    "square": [
@@ -2480,10 +2507,13 @@
     "gauges_high": 0.696,
     "clear_new_ground_km2": 1306,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 16,
+    "gauges_known": 23
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -2657,10 +2687,13 @@
     "gauges_high": 0.5,
     "clear_new_ground_km2": 1072,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 9,
+    "gauges_known": 18
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -3082,10 +3115,13 @@
     "gauges_high": 0.786,
     "clear_new_ground_km2": 1140,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 11,
+    "gauges_known": 14
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -3359,9 +3395,12 @@
     "gauges_high": 0.905,
     "clear_new_ground_km2": 730,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 19,
+    "gauges_known": 21
    },
-   "chosen": true
+   "chosen": true,
+   "a_count_would_pick": true
   },
   {
    "square": [
@@ -3836,9 +3875,12 @@
     "gauges_high": 0.941,
     "clear_new_ground_km2": 820,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 32,
+    "gauges_known": 34
    },
-   "chosen": true
+   "chosen": true,
+   "a_count_would_pick": true
   },
   {
    "square": [
@@ -4102,9 +4144,12 @@
     "gauges_high": 0.917,
     "clear_new_ground_km2": 1610,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 11,
+    "gauges_known": 12
    },
-   "chosen": true
+   "chosen": true,
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -4588,9 +4633,12 @@
     "gauges_high": 0.933,
     "clear_new_ground_km2": 763,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 14,
+    "gauges_known": 15
    },
-   "chosen": true
+   "chosen": true,
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -4874,10 +4922,13 @@
     "gauges_high": 0.833,
     "clear_new_ground_km2": 730,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 20,
+    "gauges_known": 24
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": true
   },
   {
    "square": [
@@ -5011,9 +5062,12 @@
     "gauges_high": 0.909,
     "clear_new_ground_km2": 1398,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 10,
+    "gauges_known": 11
    },
-   "chosen": true
+   "chosen": true,
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -5262,10 +5316,13 @@
     "gauges_high": 0.615,
     "clear_new_ground_km2": 1816,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 8,
+    "gauges_known": 13
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -5379,10 +5436,13 @@
     "gauges_high": 0.8,
     "clear_new_ground_km2": 1224,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 12,
+    "gauges_known": 15
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -5756,10 +5816,13 @@
     "gauges_high": 0.643,
     "clear_new_ground_km2": 1881,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 9,
+    "gauges_known": 14
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -6103,10 +6166,13 @@
     "gauges_high": 0.5,
     "clear_new_ground_km2": 941,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 9,
+    "gauges_known": 18
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -6460,10 +6526,13 @@
     "gauges_high": 0.733,
     "clear_new_ground_km2": 2499,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 11,
+    "gauges_known": 15
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -6627,9 +6696,12 @@
     "gauges_high": 0.952,
     "clear_new_ground_km2": 1737,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 20,
+    "gauges_known": 21
    },
-   "chosen": true
+   "chosen": true,
+   "a_count_would_pick": true
   },
   {
    "square": [
@@ -6883,10 +6955,13 @@
     "gauges_high": 0.833,
     "clear_new_ground_km2": 1510,
     "snow": 0.0001,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 20,
+    "gauges_known": 24
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": true
   },
   {
    "square": [
@@ -7546,9 +7621,12 @@
     "gauges_high": 0.952,
     "clear_new_ground_km2": 962,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 20,
+    "gauges_known": 21
    },
-   "chosen": true
+   "chosen": true,
+   "a_count_would_pick": true
   },
   {
    "square": [
@@ -8119,10 +8197,13 @@
     "gauges_high": 0.769,
     "clear_new_ground_km2": 1159,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 10,
+    "gauges_known": 13
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -8346,10 +8427,13 @@
     "gauges_high": 0.706,
     "clear_new_ground_km2": 931,
     "snow": 0.0051,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 12,
+    "gauges_known": 17
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -8553,10 +8637,13 @@
     "gauges_high": 0.526,
     "clear_new_ground_km2": 1591,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 10,
+    "gauges_known": 19
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -8780,10 +8867,13 @@
     "gauges_high": 0.5,
     "clear_new_ground_km2": 2144,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 9,
+    "gauges_known": 18
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -8977,10 +9067,13 @@
     "gauges_high": 0.765,
     "clear_new_ground_km2": 1390,
     "snow": 0.0007,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 13,
+    "gauges_known": 17
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -9204,10 +9297,13 @@
     "gauges_high": 0.818,
     "clear_new_ground_km2": 929,
     "snow": 0.0081,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 9,
+    "gauges_known": 11
    },
    "chosen": false,
-   "why": "ten others had more gauges high"
+   "why": "ten others had a larger share of their gauges high",
+   "a_count_would_pick": false
   },
   {
    "square": [
@@ -9381,9 +9477,12 @@
     "gauges_high": 0.9,
     "clear_new_ground_km2": 1899,
     "snow": 0.0,
-    "fits": true
+    "fits": true,
+    "gauges_that_ran_high": 9,
+    "gauges_known": 10
    },
-   "chosen": true
+   "chosen": true,
+   "a_count_would_pick": false
   }
  ]
 }

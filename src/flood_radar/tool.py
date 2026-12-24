@@ -106,7 +106,20 @@ def _choose(box, day, orbit, web):
     return found[0], found[1:]
 
 
-def flood_map(where, date, km=10, orbit=None, save=None, web=None) -> dict:
+def _how_good(tests):
+    """How far to trust a map, in words that go with every answer."""
+    t, later = tests["shipped"], tests["winter_2025_26"]
+    every, small = later["every_place_mapped"], later["little_water"]
+    return (
+        f"On floods of winter 2025/26, which came after it was built, the overlap between this map and a satellite photo was {later['overlap_pct']}%. In the first test, on inland winter floods of 2019 to 2024 that it had not seen, it was {t['overlap_pct']}%. "
+        f"In the later test {later['right_pct']}% of the water it mapped was water, and it found {later['found_pct']}% of the open water in the photo. In the first test that was {t['right_pct']}% and {t['found_pct']}%. "
+        f"The later test is the average of {later['floods']} floods at {later['places']} places, where the overlap ran from {later['worst_place_pct']}% to {later['best_place_pct']}%. With {small['places']} more places of little water counted too, it is {every['overlap']}%. "
+        f"Where the flood was small (under 1 square km in a 50 km square), only {small['right']}% of the water it mapped was water in the photo. Some of those photos were taken up to {small['most_hours_apart']} hours from the radar pass, which may explain part of it. "
+        f"All of this leaves out ground the photo could not settle, such as wet mud. Counting that as dry, {later['strict_right_pct']}% of the mapped water was water in the later test and {t['strict_right_pct']}% in the first."
+    )
+
+
+def flood_map(where, date,km=10, orbit=None, save=None, web=None) -> dict:
     """Map the open flood water around a place on the radar pass closest to a date, and what it touched."""
     e, n, name = _place(where)
     day = _day(date)
@@ -140,7 +153,6 @@ def flood_map(where, date, km=10, orbit=None, save=None, web=None) -> dict:
     area, share = lambda m: round(float(m.sum()) * CELL**2 / 1e6, 2), lambda m: None if not here.any() else round(100 * float((here & m).sum() / here.sum()))  # noqa: E731
     codes, people = tables.people_near(box, water)
     here = water & tables.england_cells(box)  # England's records say nothing about water over the border
-    t, later = tables.tests()["shipped"], tables.tests()["winter_2025_26"]
     out = {
         "place": name,
         "area_km": km,
@@ -154,8 +166,7 @@ def flood_map(where, date, km=10, orbit=None, save=None, web=None) -> dict:
         "postcodes_within_100_m": codes,
         "residents_of_those_postcodes": people,
         "built_up_land_not_mapped_pct": round(100 * built),
-        "how_good": f"On inland winter floods it had not seen, {t['right_pct']}% of the water it mapped was water, and it found {t['found_pct']}% of the open water a satellite photo showed. That leaves out ground the photo could not settle, such as wet mud. Counting all of that as dry, {t['strict_right_pct']}% was water. "
-        f"On the floods of winter 2025/26, which came after it was built, {later['right_pct']}% of the water it mapped was water ({later['strict_right_pct']}% counting unsettled ground as dry), and it found {later['found_pct']}%. That is the average of {later['floods']} floods at {later['places']} places, and the places differed a lot: the overlap between map and photo ran from {later['worst_place_pct']}% to {later['best_place_pct']}%.",
+        "how_good": _how_good(tables.tests()),
         "compared_with": f"{count} passes of the same orbit at the same time of year",
         "note": NOTE,
     }

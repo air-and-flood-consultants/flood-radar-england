@@ -67,7 +67,9 @@ def main(argv=None) -> int:
             print(f"  {'Method':<24}{'Overlap':>8}{'Right':>8}{'Found':>8}")
             for k, v in methods.items():
                 print(f"  {k:<24}{v['overlap']:>7}%{v['right']:>7}%{v['found']:>7}%")
-        print(f"In the later test the overlap of this map ran from {w['worst_place_pct']}% to {w['best_place_pct']}% by place.")
+        print(f"In the later test the overlap of this map ran from {w['worst_place_pct']}% to {w['best_place_pct']}% at the {w['places']} places scored.")
+        few, every = w["little_water"], w["every_place_mapped"]
+        print(f"Another {few['places']} places had under 1 square km of water in the photo and are left out above. With them counted too, the overlap is {every['overlap']}%. At those {few['places']}, added together, only {few['right']}% of the water it mapped was water in the photo.")
         print(r["meaning"])
     return 0
 

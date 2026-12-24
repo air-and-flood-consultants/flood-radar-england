@@ -66,6 +66,20 @@
   "places_mapped": 10,
   "worst_place_pct": 32,
   "best_place_pct": 77,
+  "every_place_mapped": {
+   "overlap": 42,
+   "right": 68,
+   "found": 50,
+   "worst_place": 0,
+   "best_place": 77
+  },
+  "little_water": {
+   "overlap": 19,
+   "right": 36,
+   "found": 29,
+   "places": 5,
+   "most_hours_apart": 31
+  },
   "methods": {
    "Otsu split": {
     "overlap": 1,

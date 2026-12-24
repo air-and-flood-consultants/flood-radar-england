@@ -120,6 +120,9 @@ def collect(raw):
         raise SystemExit(f"Only {len(enough)} places have {LITTLE} square km of flood water in the photo: {enough}")
     pick = lambda what, k=None, names=enough: {n: np.array(got[n][what][k] if k else got[n][what], float) for n in names}  # noqa: E731
     methods = list(next(iter(got.values()))["counts"])
+    total = lambda c: sum(c.values())  # noqa: E731
+    few = pick("counts", OURS, [n for n in got if n not in enough])  # the places left out of the main figure, added together
+    right, wrong, missed = (round(float(v) * CELL, 2) for v in total(few))
     ours, by_flood = pick("counts", OURS), lambda c, f: average(c, {n: f[n] for n in c})
     w = dict(
         places={n: {k: v for k, v in p.items() if k not in ("counts", "strict", "copernicus", "copernicus_strict", "ours_there")} | dict(
@@ -130,6 +133,9 @@ def collect(raw):
         by_flood={k: by_flood(pick("counts", k), floods) for k in methods},
         by_flood_with_unsure_ground_as_dry={k: by_flood(pick("strict", k), floods) for k in methods},
         by_flood_every_place={k: by_flood(pick("counts", k, list(got)), floods) for k in methods},
+        little_water_added_together=grade(total(few)) | dict(places=len(few), mapped_and_right_km2=right, mapped_km2=round(right + wrong, 2), in_photo_km2=round(right + missed, 2)),
+        overlap_with_another_least_water={str(v): by_flood(pick("counts", OURS, [n for n in got if got[n]["water_in_photo_km2"] >= v]), floods)["overlap"] for v in (0.5, 0.75, 1.0, 1.5, 2.0)},
+        every_square_km_once={k: grade(total(pick("counts", k)))["overlap"] for k in methods} | {f"copernicus {k}": grade(total(pick("copernicus", k)))["overlap"] for k in ("flood", "water")},
         by_place={k: by_place(pick("counts", k)) for k in methods},
         by_place_every_place={k: by_place(pick("counts", k, list(got))) for k in methods},
         copernicus={k: dict(by_flood=by_flood(pick("copernicus", k), floods), by_place=by_place(pick("copernicus", k)), with_unsure_ground_as_dry=by_flood(pick("copernicus_strict", k), floods)) for k in ("flood", "water")} | {"ours_on_the_same_ground": by_flood(pick("ours_there"), floods)},
@@ -142,9 +148,12 @@ def collect(raw):
     out.write_text(json.dumps(m, indent=1) + "\n")
     pc = lambda g: {x: round(100 * g[x]) for x in ("overlap", "right", "found")}  # noqa: E731
     p, tight, brief = pc(w["by_flood"][OURS]), pc(w["by_flood_with_unsure_ground_as_dry"][OURS]), json.loads((ROOT / "data/tests.json").read_text())
+    every = w["by_place_every_place"][OURS]
     brief["winter_2025_26"] = dict(
         overlap_pct=p["overlap"], right_pct=p["right"], found_pct=p["found"], strict_overlap_pct=tight["overlap"], strict_right_pct=tight["right"],
         floods=w["floods"], places=len(enough), places_mapped=len(got), worst_place_pct=round(100 * w["by_place"][OURS]["worst"]), best_place_pct=round(100 * w["by_place"][OURS]["best"]),
+        every_place_mapped=pc(w["by_flood_every_place"][OURS]) | dict(worst_place=round(100 * every["worst"]), best_place=round(100 * every["best"])),
+        little_water=pc(w["little_water_added_together"]) | dict(places=len(few), most_hours_apart=max(got[n]["hours_apart"] for n in few)),
         methods={k: pc(v) for k, v in w["by_flood"].items()} | {"Copernicus, flood layer": pc(w["copernicus"]["flood"]["by_flood"]), "Copernicus, all water": pc(w["copernicus"]["water"]["by_flood"])},
     )
     (ROOT / "data/tests.json").write_text(json.dumps(brief, indent=1) + "\n")

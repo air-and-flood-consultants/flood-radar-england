@@ -14,7 +14,7 @@ dependencies = ["numpy>=1.26", "scipy>=1.11", "pyproj>=3.6", "rasterio>=1.3", "r
 
 [project.optional-dependencies]
 mcp = ["mcp>=2,<3"]
-build = ["pandas>=2.1", "geopandas>=1.0", "pyogrio", "shapely>=2.0", "scikit-learn>=1.3", "torch>=2.2", "pillow"]
+build = ["pandas>=2.1", "geopandas>=1.0", "pyogrio", "pyarrow", "shapely>=2.0", "scikit-learn>=1.3", "torch>=2.2", "pillow"]
 test = ["pytest"]
 
 [project.scripts]

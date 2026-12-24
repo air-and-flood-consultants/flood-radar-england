@@ -3,7 +3,7 @@
     python scripts/choose_floods.py --raw <folder> --gauges   fetch the daily flow of every Environment Agency river gauge since October 2015
     python scripts/choose_floods.py --raw <folder> --old      what the gauges said at the eleven places used before, to set the rule by
     python scripts/choose_floods.py --raw <folder>            apply the rule; writes results/winter_choice.json and docs/WINTER_FLOODS.md
-    python scripts/choose_floods.py --raw <folder> --list     only write docs/WINTER_FLOODS.md again, from the saved choice
+    python scripts/choose_floods.py --raw <folder> --list     only write docs/WINTER_FLOODS.md again, from the saved choice and the gauges
 
 The rule is written out in docs/METHOD.md. It was fixed before any picture of the winter was opened. No account is needed.
 """
@@ -87,6 +87,7 @@ class Rivers:
 HIGH, HALF, FEWEST = 0.02, 0.5, 5  # passed on 2% of days; at least half of the gauges; at least five gauges
 DAYS = ("2025-11-01", "2026-03-15")
 CLEAR_KM2, SNOW, IN_ENGLAND, MOST = 625, 0.01, 0.8, 10
+DROPPED = "ten others had a larger share of their gauges high"
 STEP = 200  # metres between the points at which the photo's classes are read, enough to add up clear ground
 
 
@@ -166,6 +167,25 @@ def letters(e, n):
     return "".join("ABCDEFGHJKLMNOPQRSTUVWXYZ"[i] for i in (first, second)) + " " + ("N" if n % 100 else "S") + ("E" if e % 100 else "W")
 
 
+def counted(choice, rivers):
+    """Add how many gauges ran high at each square that fitted, and mark the squares that a count would have picked.
+
+    The saved rule says "the most gauges running high". This program ranks by the share of a square's gauges, not by their number.
+    """
+    fits = [s for s in choice["squares"] if "best" in s]
+    for s in fits:
+        share, n = rivers.share(tuple(v * 1000 for v in s["square"]), s["best"]["radar"][:10])
+        if round(share, 3) != s["best"]["gauges_high"]:
+            raise SystemExit(f"The gauges say {share:.3f} at {s['square']}, but the saved choice says {s['best']['gauges_high']}.")
+        s["best"] |= dict(gauges_that_ran_high=round(share * n), gauges_known=n)
+        s["a_count_would_pick"] = False
+        if not s["chosen"]:
+            s["why"] = DROPPED
+    for s in sorted(fits, key=lambda s: (-s["best"]["gauges_that_ran_high"], -s["best"]["gauges_high"], -s["best"]["clear_new_ground_km2"]))[:MOST]:
+        s["a_count_would_pick"] = True
+    return choice
+
+
 def listing(choice):
     """docs/WINTER_FLOODS.md: every square the rule looked at, the day it settled on, and why it was taken or dropped."""
     names, e, n, people = tables.postcodes()
@@ -179,11 +199,14 @@ def listing(choice):
             a = name.decode()[: 2 if name[1:2].isalpha() else 1]
             area[a] = area.get(a, 0) + int(k)
         p = s.get("best")
-        cells = [letters(w, b), ", ".join(sorted(area, key=lambda a: -area[a])[:3]), str(s["gauges"]), f"{100 * (p or s)['gauges_high' if p else 'most_gauges_high']:.0f}%", *((day(p["radar"]), day(p["photo"]), f"{p['clear_new_ground_km2']:,}") if p else ("", "", "")), "**taken**" if s.get("chosen") else s["why"]]
+        outcome = ("**taken**" if s.get("chosen") else s["why"]) + ("; a count would pick this one" if s.get("a_count_would_pick") and not s["chosen"] else "")
+        cells = [letters(w, b), ", ".join(sorted(area, key=lambda a: -area[a])[:3]), str(p["gauges_known"] if p else s["gauges"]), str(p["gauges_that_ran_high"]) if p else "",f"{100 * (p or s)['gauges_high' if p else 'most_gauges_high']:.0f}%", *((day(p["radar"]), day(p["photo"]), f"{p['clear_new_ground_km2']:,}") if p else ("", "", "")), outcome]
         rows.append((not s.get("chosen"), not p, -(p or {"gauges_high": s["most_gauges_high"]})["gauges_high"], -(p["clear_new_ground_km2"] if p else 0), cells))
-    text = ["# Every square the rule looked at", "", f"The rule is in [METHOD.md](METHOD.md#a-later-winter). It looked at {len(rows)} squares of 50 km. {sum('best' in s for s in choice['squares'])} fitted, and the {sum(bool(s.get('chosen')) for s in choice['squares'])} with the most gauges running high were taken.", ""]
+    text = ["# Every square the rule looked at", "", f"The rule is in [METHOD.md](METHOD.md#a-later-winter). It looked at {len(rows)} squares of 50 km. {sum('best' in s for s in choice['squares'])} fitted, and the {sum(bool(s.get('chosen')) for s in choice['squares'])} with the largest share of their gauges running high were taken.", ""]
+    same = sum(bool(s.get("chosen") and s.get("a_count_would_pick")) for s in choice["squares"])
+    text += [f"The saved rule said \"the most gauges running high\". The program ranked the squares by share and not by number. By number, {same} of the {MOST} would be the same and {MOST - same} would be other squares. The table marks those.", ""]
     text += ["Postcode areas are the three with the most residents in the square. For a square that fitted, the share of gauges is for the day settled on. For the others it is the highest at any radar pass from 1 November 2025 to 15 March 2026.", "Every pass and photo considered is in [results/winter_choice.json](../results/winter_choice.json).", ""]
-    text += ["| Square | Postcode areas | Gauges | Running high | Radar | Photo | Clear new ground, km² | Outcome |", "|---|---|---|---|---|---|---|---|"]
+    text += ["| Square | Postcode areas | Gauges | Running high | Share | Radar | Photo | Clear new ground, km² | Outcome |", "|---|---|---|---|---|---|---|---|---|"]
     (ROOT / "docs/WINTER_FLOODS.md").write_text("\n".join(text + ["| " + " | ".join(c) + " |" for *_, c in sorted(rows)]) + "\n", encoding="utf-8")
 
 
@@ -195,7 +218,9 @@ def main():
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
     if a.list:
-        return listing(json.loads((ROOT / "results/winter_choice.json").read_text()))
+        saved = counted(json.loads((ROOT / "results/winter_choice.json").read_text()), Rivers(a.raw, HIGH))
+        (ROOT / "results/winter_choice.json").write_text(json.dumps(saved, indent=1) + "\n")
+        return listing(saved)
     if a.gauges:
         return gauges(a.raw)
     if a.old:
@@ -215,10 +240,8 @@ def main():
     ranked = sorted((r for r in out if "best" in r), key=lambda r: (-r["best"]["gauges_high"], -r["best"]["clear_new_ground_km2"]))
     for i, r in enumerate(ranked):
         r["chosen"] = i < MOST
-        if i >= MOST:
-            r["why"] = "ten others had more gauges high"
     rule = dict(days=DAYS, gauges_high_at_least=HALF, high_means_passed_on_share_of_days=HIGH, usual=YEARS, fewest_gauges=FEWEST, clear_new_ground_km2=CLEAR_KM2, most_snow=SNOW, in_england=IN_ENGLAND, most_places=MOST)
-    (ROOT / "results/winter_choice.json").write_text(json.dumps(dict(rule=rule, squares=out), indent=1) + "\n")
+    (ROOT / "results/winter_choice.json").write_text(json.dumps(counted(dict(rule=rule, squares=out), rivers), indent=1) + "\n")
     listing(json.loads((ROOT / "results/winter_choice.json").read_text()))
     print(len(out), "squares,", len(ranked), "fit,", min(len(ranked), MOST), "chosen")
 
