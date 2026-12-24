@@ -208,6 +208,7 @@ def valley(monkeypatch):
 def test_a_new_lake_is_found_and_measured(valley):
     r = tool.flood_map("GL20 5TT", "2024-01-09", km=8)
     assert 7 < r["open_flood_water_km2"] < 9  # the lake is 8 square km
+    assert "often_wet" not in r and r["often_wet_and_not_mapped_km2"] < 0.1
     assert r["radar_pass"]["orbit"] == 154 and r["days_from_date_asked"] == 0 and len(r["other_passes"]) == 2
     assert r["official"]["outlines_recorded_for_this_flood"] == 0 and r["official"]["mapped_water_inside_them_pct"] == 0 and r["official"]["mapped_water_outside_flood_zones_2_and_3_pct"] == 0
     assert f"{METRICS['unseen']['U-Net, as shipped']['right'] * 100:.0f}%" in r["how_good"] and "border" not in r
@@ -224,6 +225,14 @@ def test_a_summer_map_comes_with_a_warning(valley, monkeypatch):
     assert "season" not in tool.flood_map("GL20 5TT", "2024-01-09", km=4)
     monkeypatch.setattr(tool, "passes", lambda *_, **__: [(dt.datetime(2025, 7, 11, 17, 57, tzinfo=dt.timezone.utc), 30, "dry")])
     assert "Map one of the other passes" in tool.flood_map("GL20 5TT", "2025-07-11", km=4)["season"]
+
+
+def test_land_that_is_wet_most_winters_comes_with_a_warning(valley, monkeypatch):
+    monkeypatch.setattr(tool, "before", lambda box, *_: (tool.picture("flood", box)[0], 6))  # the lake is there in other years too
+    monkeypatch.setattr(tool, "flood", lambda chance, *_: np.zeros(chance.shape, bool))  # and the network misses it, as it did on the Ouse Washes
+    r = tool.flood_map("GL20 5TT", "2024-01-09", km=8)
+    assert r["open_flood_water_km2"] == 0 and 7 < r["often_wet_and_not_mapped_km2"] < 9
+    assert r["often_wet"].startswith(f"{r['often_wet_and_not_mapped_km2']} square km") and "Ouse Washes" in r["often_wet"]
 
 
 def test_the_coast_comes_with_a_warning_and_without_the_beach(valley):
@@ -474,6 +483,61 @@ def test_the_averages_of_the_later_winter_add_up():
         assert abs(np.mean(each) - v["overlap"]) < 0.001 and v["worst"] == min(each) and v["best"] == max(each)
 
 
+SAID = (("Split the picture", "Otsu split", "Otsu split"), ("Darker than usual", "Before and after", "before and after"), ("Copernicus, flood layer", "Copernicus, flood layer", "flood"), ("Darker than a", "Threshold", "threshold"), ("Boosted trees", "Boosted trees", "boosted trees"), ("Copernicus, all", "Copernicus, all", "water"), ("U-Net, tidied", "U-Net as shipped", "U-Net, as shipped"))
+
+
+def later(k):
+    return WINTER["copernicus"][k]["by_flood"] if k in ("flood", "water") else WINTER["by_flood"][k]
+
+
+def test_the_words_about_the_later_winter_are_true():
+    readme, method = ((ROOT / f).read_text(encoding="utf-8") for f in ("README.md", "docs/METHOD.md"))
+    part, whole = readme.split("## Does it still work")[1].split("\n## ")[0], method.split("## A later winter")[1].split("\n## ")[0]
+    for simple, plain, k in SAID:
+        assert row(part, simple) == [pct(later(k)[x]) for x in ("overlap", "right", "found")], k
+        assert row(whole, plain) == [pct(later(k)[x]) for x in ("overlap", "right", "found", "worst_flood")], k
+    ours, strict, place = later("U-Net, as shipped"), WINTER["by_flood_with_unsure_ground_as_dry"]["U-Net, as shipped"], WINTER["by_place"]["U-Net, as shipped"]
+    top = " ".join(readme.split("## What we found")[0].split())
+    assert f"overlapped by {pct(ours['overlap'])}, not {pct(METRICS['unseen']['U-Net, as shipped']['overlap'])}" in top.replace("*", "")
+    assert f"from {pct(place['worst'])} to {pct(place['best'])}" in top
+    flat, long = " ".join(part.split()), " ".join(whole.split())
+    lead, one = [round(100 * v) for v in WINTER["lead_over"]["threshold"]], [p["U-Net, as shipped"] for p in WINTER["leaving_one_place_out"].values()]
+    for words in (f"{pct(strict['overlap'])}, {pct(strict['right'])} and {pct(strict['found'])}", f"from {-lead[0]} points behind to {lead[1]} points ahead"):
+        assert words in flat and words in long, words
+    every = WINTER["by_flood_every_place"]["U-Net, as shipped"]["overlap"], WINTER["by_place_every_place"]["U-Net, as shipped"]["overlap"]
+    fens, wet = WINTER["places"]["fens-2026"], WINTER["often_wet_and_not_mapped"]
+    for words in (
+        f"each place counts once, it is {pct(place['overlap'])}, against {pct(WINTER['first_test_by_place'])} in the first test", f"between {pct(WINTER['range_by_place'][0])} and {pct(WINTER['range_by_place'][1])}", f"{pct(every[0])} by flood and {pct(every[1])} by place",
+        f"from {pct(min(one))} to {pct(max(one))}", f"Without the Fens it would be {pct(WINTER['leaving_one_place_out']['fens-2026']['U-Net, as shipped'])}",
+        f"{pct(fens['missed_that_is_as_dark_in_other_winters'])} of the water it missed", f"found {pct(fens['found_there'])} of it, and {pct(fens['found_elsewhere'])} of the other water", f"{wet['fens-2026']['km2']:.1f} square km",
+        f"{pct(wet['fens-2026']['water_km2'] / wet['fens-2026']['compared_km2'])} of what could be compared was water", f"it was {sum(v['km2'] for n, v in wet.items() if n != 'fens-2026'):.1f} square km, and only {pct(sum(v['water_km2'] for n, v in wet.items() if n != 'fens-2026') / sum(v['compared_km2'] for n, v in wet.items() if n != 'fens-2026'))} was water",
+        "from {} points behind to {} points ahead. In the Fens".format(*(round(100 * abs(v)) for v in WINTER["lead_over"]["copernicus water"])), f"our map has {pct(WINTER['copernicus']['ours_on_the_same_ground']['overlap'])}",
+    ):
+        assert words in long, words
+    what = METRICS["fens_what_if"]
+    for start, k in (("As they were", "as_it_was"), ("Water now as dark", "if_as_dark_as_in_other_winters"), ("Ground dry", "if_dry_in_other_winters"), ("Both", "if_both")):
+        assert row(whole, start) == [pct(what[k])], k
+    assert f"we took {what['ground_km2']:.1f} square km" in long and f"rounded from {100 * what['if_both']:.1f}%" in long
+    assert f"finds {pct(what['if_dry_in_other_winters'])} of it if we paint that ground dry in the pictures of other winters, and {pct(what['as_it_was'])} as it was" in flat
+    names = _scripts("make_map").LATER
+    for n, p in WINTER["places"].items():
+        s, c = p["scores"], p["copernicus"]
+        cells = [f"{p['water_in_photo_km2']:.2f}", f"{p['mapped_where_compared_km2']:.2f}"] + [pct(v["overlap"]) for v in (s["threshold"], s["before and after"], s["boosted trees"], s["U-Net, as shipped"], c["flood"], c["water"])]
+        assert row(whole, names[n])[-8:] == cells, n
+    brief = tool.how_good()["winter_2025_26"]
+    assert {k: v["overlap"] for k, v in brief["methods"].items()} == {n: round(100 * later(k)["overlap"]) for n, k in [*((k, k) for k in WINTER["by_flood"]), ("Copernicus, flood layer", "flood"), ("Copernicus, all water", "water")]}
+    assert brief["strict_right_pct"] == round(100 * strict["right"]) and brief["worst_place_pct"] == round(100 * place["worst"])
+
+
+def test_every_square_the_rule_looked_at_is_listed():
+    lines = [x for x in (ROOT / "docs/WINTER_FLOODS.md").read_text(encoding="utf-8").splitlines() if re.match(r"\| [A-Z]{2} [NS][EW] \|", x)]
+    assert len(lines) == len(CHOICE["squares"]) and sum("**taken**" in x for x in lines) == CHOICE["rule"]["most_places"]
+    for why in {s["why"] for s in CHOICE["squares"] if "why" in s}:
+        assert sum(why in x for x in lines) == sum(s.get("why") == why for s in CHOICE["squares"])
+    pytest.importorskip("pandas")
+    assert _scripts("choose_floods").letters(350, 100) == "ST SE" and _scripts("choose_floods").letters(500, 250) == "TL NW"
+
+
 def test_the_words_about_summer_are_true():
     p, text = json.loads((ROOT / "results/passes.json").read_text()), " ".join((ROOT / "docs/METHOD.md").read_text(encoding="utf-8").split())
     w, s = p["winter"], p["summer"]
@@ -491,7 +555,8 @@ def test_the_tool_and_the_page_quote_the_results():
     assert t["shipped"]["overlap_pct"] == round(100 * METRICS["unseen"]["U-Net, as shipped"]["overlap"]) and t["shipped"]["floods"] == METRICS["floods"] == 5
     page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
     assert pct(METRICS["unseen"]["U-Net, as shipped"]["overlap"]) in page and f"{METRICS['records']['water_there_km2']:.0f} km²" in page
-    assert all((ROOT / f"docs/maps/{n}.png").exists() for n in METRICS["places"] | METRICS["exam"])
+    assert f"<b>{pct(WINTER['by_flood']['U-Net, as shipped']['overlap'])}</b>" in page
+    assert all((ROOT / f"docs/maps/{n}.png").exists() for n in METRICS["places"] | METRICS["exam"] | WINTER["places"])
 
 
 def test_plain_punctuation():

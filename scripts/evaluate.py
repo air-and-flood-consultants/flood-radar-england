@@ -167,7 +167,7 @@ def main():
     )
     out = ROOT / "results/metrics.json"
     old = json.loads(out.read_text()) if out.exists() else {}
-    m["exam"], m["winter"] = old.get("exam"), old.get("winter")  # the later winter is scored by test_winter.py
+    m["exam"], m["winter"], m["fens_what_if"] = old.get("exam"), old.get("winter"), old.get("fens_what_if")  # the later winter is scored by score_winter.py
     if a.exam:
         m["exam"], rivals = {}, trees_on_all(f)
         for name, (label, km, seen_day, day, orbit) in EXAM.items():

@@ -14,7 +14,7 @@ server = MCPServer(
     "flood-radar-england",
     version=__version__,
     instructions="Maps open flood water in England from satellite radar on a given date and checks it against the Environment Agency's open records. Radar misses water between "
-    "buildings and under trees, so never say a place was not flooded because the map is empty. Always say when the satellite passed, how good the map is, and any warning about the season or the coast. Never guess a postcode or a date.",
+    "buildings and under trees, so never say a place was not flooded because the map is empty. Always say when the satellite passed, how good the map is, and any warning about the season, the coast or land that is often wet. Never guess a postcode or a date.",
 )
 
 

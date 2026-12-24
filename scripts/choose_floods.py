@@ -2,7 +2,8 @@
 
     python scripts/choose_floods.py --raw <folder> --gauges   fetch the daily flow of every Environment Agency river gauge since October 2015
     python scripts/choose_floods.py --raw <folder> --old      what the gauges said at the eleven places used before, to set the rule by
-    python scripts/choose_floods.py --raw <folder>            apply the rule; writes results/winter_choice.json
+    python scripts/choose_floods.py --raw <folder>            apply the rule; writes results/winter_choice.json and docs/WINTER_FLOODS.md
+    python scripts/choose_floods.py --raw <folder> --list     only write docs/WINTER_FLOODS.md again, from the saved choice
 
 The rule is written out in docs/METHOD.md. It was fixed before any picture of the winter was opened. No account is needed.
 """
@@ -25,7 +26,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from fetch_scenes import EXAM, SCENES  # noqa: E402
 from flood_radar import tables  # noqa: E402
-from flood_radar.radar import _web,covers, lonlat, passes, read_key, search  # noqa: E402
+from flood_radar.radar import _web, covers, lonlat, passes, read_key, search  # noqa: E402
 
 FLOWS = "https://environment.data.gov.uk/hydrology/id"
 YEARS = ("2015-10-01", "2025-09-30")  # what is usual at each gauge: ten years that end before the winter under test
@@ -158,12 +159,43 @@ def look(box, rivers, key):
     return r | {"why": "too little new ground" if r["new_ground_km2"] < CLEAR_KM2 else "too much cloud"}
 
 
+def letters(e, n):
+    """The Ordnance Survey's name for a 50 km square whose south west corner is at e, n in km, such as SO SW."""
+    x, y = e // 100, n // 100
+    first, second = 19 - y - (19 - y) % 5 + (x + 10) // 5, (19 - y) * 5 % 25 + x % 5
+    return "".join("ABCDEFGHJKLMNOPQRSTUVWXYZ"[i] for i in (first, second)) + " " + ("N" if n % 100 else "S") + ("E" if e % 100 else "W")
+
+
+def listing(choice):
+    """docs/WINTER_FLOODS.md: every square the rule looked at, the day it settled on, and why it was taken or dropped."""
+    names, e, n, people = tables.postcodes()
+    day = lambda t: f"{int(t[8:10])} {dt.date.fromisoformat(t[:10]):%b %Y}"  # noqa: E731
+    rows = []
+    for s in choice["squares"]:
+        w, b, *_ = s["square"]
+        here = (e >= w * 1000) & (e < (w + 50) * 1000) & (n >= b * 1000) & (n < (b + 50) * 1000)
+        area = {}
+        for name, k in zip(names[here], people[here]):
+            a = name.decode()[: 2 if name[1:2].isalpha() else 1]
+            area[a] = area.get(a, 0) + int(k)
+        p = s.get("best")
+        cells = [letters(w, b), ", ".join(sorted(area, key=lambda a: -area[a])[:3]), str(s["gauges"]), f"{100 * (p or s)['gauges_high' if p else 'most_gauges_high']:.0f}%", *((day(p["radar"]), day(p["photo"]), f"{p['clear_new_ground_km2']:,}") if p else ("", "", "")), "**taken**" if s.get("chosen") else s["why"]]
+        rows.append((not s.get("chosen"), not p, -(p or {"gauges_high": s["most_gauges_high"]})["gauges_high"], -(p["clear_new_ground_km2"] if p else 0), cells))
+    text = ["# Every square the rule looked at", "", f"The rule is in [METHOD.md](METHOD.md#a-later-winter). It looked at {len(rows)} squares of 50 km. {sum('best' in s for s in choice['squares'])} fitted, and the {sum(bool(s.get('chosen')) for s in choice['squares'])} with the most gauges running high were taken.", ""]
+    text += ["Postcode areas are the three with the most residents in the square. For a square that fitted, the share of gauges is for the day settled on. For the others it is the highest at any radar pass from 1 November 2025 to 15 March 2026.", "Every pass and photo considered is in [results/winter_choice.json](../results/winter_choice.json).", ""]
+    text += ["| Square | Postcode areas | Gauges | Running high | Radar | Photo | Clear new ground, km² | Outcome |", "|---|---|---|---|---|---|---|---|"]
+    (ROOT / "docs/WINTER_FLOODS.md").write_text("\n".join(text + ["| " + " | ".join(c) + " |" for *_, c in sorted(rows)]) + "\n", encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--raw", required=True, type=Path)
     ap.add_argument("--gauges", action="store_true")
     ap.add_argument("--old", action="store_true")
+    ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
+    if a.list:
+        return listing(json.loads((ROOT / "results/winter_choice.json").read_text()))
     if a.gauges:
         return gauges(a.raw)
     if a.old:
@@ -187,6 +219,7 @@ def main():
             r["why"] = "ten others had more gauges high"
     rule = dict(days=DAYS, gauges_high_at_least=HALF, high_means_passed_on_share_of_days=HIGH, usual=YEARS, fewest_gauges=FEWEST, clear_new_ground_km2=CLEAR_KM2, most_snow=SNOW, in_england=IN_ENGLAND, most_places=MOST)
     (ROOT / "results/winter_choice.json").write_text(json.dumps(dict(rule=rule, squares=out), indent=1) + "\n")
+    listing(json.loads((ROOT / "results/winter_choice.json").read_text()))
     print(len(out), "squares,", len(ranked), "fit,", min(len(ranked), MOST), "chosen")
 
 

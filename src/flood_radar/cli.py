@@ -88,6 +88,8 @@ def _say(r, orbit=None):
         if k in r:
             print(r[k])
     print(f"Open flood water: {r['open_flood_water_km2']} square km. {r['built_up_land_not_mapped_pct']}% of the area is built up and was not mapped.")
+    if "often_wet" in r:
+        print(r["often_wet"])
     roads = [f"{k} ({v} m)" for k, v in list(r["main_roads_with_water_m"].items())[:8]]
     print("Main roads with water in the same 20 m square: " + (", ".join(roads) or "none") + ".")
     if roads:

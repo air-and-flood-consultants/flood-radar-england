@@ -157,6 +157,78 @@ most 8% did.
    but it is listed with what was mapped, and we give the average with it counted too.
 9. If fewer than three places qualify, there is no test.
 
+**What the rule picked.** It looked at 43 squares. 33 fitted, and the ten with the most gauges running high were taken. [Every square is
+listed](WINTER_FLOODS.md), with its day and the reason it was taken or dropped. Five of the ten had at least 1 square km of flood water in the photo.
+They are the main figure: three floods, in January, February and March 2026. Some of the ten squares overlap boxes the network learned from, and that part is not scored. A strip 5 km wide at the western edge of the Dorset square was in the exam of
+January 2023, so that part is a new date and not a new place. Many gauges running high did not always mean much open water on the day of a clear photo.
+
+**The result, averaged over the three floods:**
+
+| Method | Overlap | Right | Found | Overlap on its worst flood |
+|---|---|---|---|---|
+| Otsu split | 1% | 1% | 99% | 0% |
+| Before and after | 43% | 70% | 55% | 28% |
+| Copernicus, flood layer | 45% | 93% | 46% | 27% |
+| Threshold | 48% | 77% | 56% | 31% |
+| Boosted trees | 48% | 78% | 58% | 31% |
+| Copernicus, all open water | 51% | 78% | 59% | 36% |
+| U-Net as shipped | 56% | 82% | 64% | 33% |
+
+The two Copernicus layers are scored only where the service says it can tell. On that same ground our map has 57%.
+
+- **It is a clear drop from 72%.** Where each place counts once, it is 53%, against 76% in the first test. Drawing the five places again at random puts that average
+  between 37% and 70% in 95 of 100 draws. With five places, that range is rough.
+- **The order of the methods is not settled.** By the same draws, our lead over the plain threshold is anywhere from 6 points behind to 29 points ahead, and over the Copernicus layer
+  of all open water anywhere from 10 points behind to 24 points ahead. In the Fens the threshold and that layer did better than our map. In Dorset the threshold,
+  the before and after rule, the trees and the Copernicus flood layer did.
+- **It rests on few places.** If one place is left out, whichever it is, the figure is from 46% to 62%. March is a single place with 1.4 square km of water.
+- With unsure ground counted as dry, our map scores 52%, 73% and 64%.
+- With the five places of too little water counted too, it is 42% by flood and 35% by place. An overlap on so little water is mostly chance.
+
+**Place by place.** Water is in square km, on the ground that was compared. The last six columns are overlaps. The first five places are in the main figure.
+
+| Place | Radar | Photo | Hours apart | Photo shows | Our map | Threshold | Before and after | Boosted trees | U-Net as shipped | Copernicus, flood | Copernicus, all water |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Great Ouse and the Fens, St Neots to Chatteris | 13 Feb 2026 | 14 Feb | 17 | 19.61 | 7.17 | 50% | 28% | 30% | 32% | 24% | 59% |
+| Rivers Teme and Severn, Ludlow to Worcester | 28 Jan 2026 | 28 Jan | 5 | 2.36 | 2.83 | 40% | 31% | 60% | 77% | 65% | 56% |
+| Rivers Rother and Beult, Kent and East Sussex | 9 Jan 2026 | 10 Jan | 17 | 2.02 | 2.07 | 12% | 22% | 34% | 40% | 14% | 12% |
+| Rivers Stour and Yeo, Dorset and Somerset | 15 Feb 2026 | 14 Feb | 19 | 1.57 | 2.86 | 44% | 45% | 40% | 40% | 46% | 39% |
+| River Witham and the Wolds, Lincolnshire | 4 Mar 2026 | 4 Mar | 7 | 1.44 | 1.14 | 63% | 69% | 64% | 76% | 68% | 62% |
+| River Avon, Stratford to Coventry | 24 Dec 2025 | 24 Dec | 5 | 0.95 | 0.01 | 0% | 0% | 2% | 0% | 1% | 3% |
+| Rivers Chelmer, Colne and Stour, Essex | 16 Feb 2026 | 16 Feb | 5 | 0.84 | 0.51 | 23% | 27% | 36% | 42% | 32% | 31% |
+| Rivers Windrush and Evenlode, Cotswolds | 13 Feb 2026 | 14 Feb | 17 | 0.48 | 1.21 | 7% | 21% | 19% | 18% | 13% | 9% |
+| Rivers Bollin and Weaver, Cheshire and south Manchester | 20 Dec 2025 | 19 Dec | 31 | 0.34 | 0.20 | 9% | 4% | 9% | 22% | 20% | 7% |
+| River South Tyne, Haltwhistle to Hexham | 14 Mar 2026 | 14 Mar | 7 | 0.01 | 0.19 | 0% | 0% | 3% | 3% | 0% | 1% |
+
+**Why the Fens came out worst.** The missed water is mostly on the Ouse Washes, land beside the river that is kept for storing floods. Half of the flood water in the photo lay on ground
+that was as dark as open water in the pictures from other winters too. Our map looks for change. There it found 5% of it, and 61% of the other water. That ground
+holds 70% of the water it missed. The missed water was also brighter than usual, -15.6 decibels against -18.7, which is what wind on the water does.
+To tell the two reasons apart, we took 8.7 square km of that ground, along the Ouse Washes, and changed one thing at a time in the pictures the network sees. It is the same
+network.
+
+| Pictures the network sees | Share of that water it finds |
+|---|---|
+| As they were | 1% |
+| Water now as dark as in other winters | 0% |
+| Ground dry in other winters | 71% |
+| Both | 100% |
+
+So the main reason is that the ground looked wet in other winters too. The brighter water made it worse. This is an explanation, not a score. (The 100% is rounded from 99.7%.) Without the Fens it would be 58%, so they explain only a small part of the drop.
+
+**What the tool says now.** The map is unchanged. The tool adds up the ground that is not on the map but looked like open water in other years at the same time of
+year: patches of at least one hectare, darker than -16 decibels, the level the threshold rule settled on in the first test. In the Fens square that is 10.5 square km, and
+90% of what could be compared was water in the photo. In the other nine squares together it was 6.1 square km, and only 3% was water. The rest is
+land such as tarmac and smooth bare ground. So the tool warns only from half a square km. We chose that level after seeing these numbers. It does not touch
+the map or any score.
+
+**The other places.** We looked at these after the scores were known, so they are readings and not tests.
+
+- *Dorset and Somerset.* The map found 80% of the water, but only 44% of what it mapped was water in the photo, which was taken 19 hours before the radar. Of the extra
+  water, 61% lies within 200 m of water in the photo, where only 1% of the dry ground does. Some of it is ground that looks very dark in the photo but does not
+  pass our test for water.
+- *Kent and East Sussex.* There were many small clouds, and the photo could not settle 11.8 square km, against 2.0 of clear flood water. The floods there are narrow strips.
+- *Warwickshire, not in the main figure.* The map found none of the 0.95 square km. In the part we looked at, the photo's "water" was cloud shadow over built-up ground.
+
 ## Two dry spells
 
 February 2023 was the driest February in England for 30 years. Spring 2025 was
@@ -227,7 +299,10 @@ kilometres wide, so some of these people live well away from it, and some near w
 ## Limits of the method
 
 - **The floods are alike.** All were river floods in lowland England between November and early March.
-- **No range on the scores.** With five floods, an honest one would be wide: the U-Net's overlap ran from 57% to 85% by flood.
+- **No range on the scores of the first test.** With five floods, an honest one would be wide: the U-Net's overlap ran from 57% to 85% by flood.
+- **Land that floods most winters** looks normal to a map that looks for change. [The later winter](#a-later-winter) shows what that costs.
+  The other way round is not tested on real ground: in a made-up picture where a lake of 8 square km was there in other years and gone now, the network still
+  called 3.4 square km of it flood water.
 - **Built-up land is not mapped**, using the 2021 land cover map. In towns the radar signal bounces between walls and the ground, and water can look
   brighter instead of darker.
 - **The coast is not tested.** Sand, mud and salt marsh look like water to radar. The tool leaves out ground that the usual high tide covers, where

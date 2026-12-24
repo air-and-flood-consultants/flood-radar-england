@@ -12,6 +12,7 @@ the same terms as their sources, which allow commercial use with attribution. No
 | [Recorded Flood Outlines](https://environment.data.gov.uk/dataset/8c75e700-d465-11e4-8b5b-f0def148f590) | Environment Agency | Open Government Licence v3.0 | the official record |
 | [Flood Map for Planning, Flood Zones](https://environment.data.gov.uk/dataset/04532375-a198-476e-985e-0579a0a11b47) | Environment Agency | Open Government Licence v3.0 | how much water lies outside Flood Zones 2 and 3 |
 | [Global Flood Monitoring](https://global-flood.emergency.copernicus.eu/technical-information/glofas-gfm/) | Copernicus Emergency Management Service | free and open access; we publish its scores, not its maps | a rival to test against |
+| [Hydrology data, daily river flow](https://environment.data.gov.uk/hydrology/) | Environment Agency | Open Government Licence v3.0 | choosing the floods of winter 2025/26 |
 | [OS Open Roads](https://www.ordnancesurvey.co.uk/products/os-open-roads) | Ordnance Survey | Open Government Licence v3.0 | main roads |
 | [Code-Point Open](https://www.ordnancesurvey.co.uk/products/code-point-open) | Ordnance Survey | Open Government Licence v3.0 | finding a postcode |
 | [Census 2021, residents by postcode (P001)](https://www.nomisweb.co.uk/sources/census_2021_pc) | Office for National Statistics | Open Government Licence v3.0 | residents near water |
@@ -19,7 +20,7 @@ the same terms as their sources, which allow commercial use with attribution. No
 
 Attribution to keep if you reuse the tables or pictures:
 
-> Contains modified Copernicus Sentinel data 2017 to 2025. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and
+> Contains modified Copernicus Sentinel data 2017 to 2026. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and
 > Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. © ESA WorldCover project 2021 / Contains
 > modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. © Environment Agency copyright and/or database right 2026.
 > All rights reserved. Contains OS data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database
@@ -41,7 +42,8 @@ The `map` command reads the radar pictures, ground heights and land cover for yo
 ## Where the build scripts keep the downloads
 
 ```
-flood/scenes/, exam/, dry/, summer/    written by scripts/fetch_scenes.py, about 1.3 GB
+flood/scenes/, exam/, dry/, summer/, winter/    written by scripts/fetch_scenes.py, about 2.1 GB
+flood/flow.parquet, gauges.csv                  written by scripts/choose_floods.py
 flood/official/               written by scripts/fetch_official.py
 flood/gfm/                    written by scripts/fetch_gfm.py
 os/, ons/                     written by scripts/fetch_places.py, about 650 MB

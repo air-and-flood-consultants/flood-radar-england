@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from . import official, tables
-from .model import flood, stack
+from .model import flood, often_wet, stack
 from .radar import CELL, _web, before, covers, ground, land, passes, picture, read_key
 
 MARGIN = 1200  # metres read around the area asked for, so its edge is mapped as well as its middle
@@ -72,6 +72,9 @@ def _box(e, n, km):
 SUMMER = "The network learned from floods between November and March. In a dry July, single passes sometimes showed water in fields where there was none, and another pass within four days did not. Map one of the other passes as well before you trust this one."
 COAST = "The sea or a tidal estuary is within 3 km of this area. Ground that the usual high tide covers is left out where it is 500 m wide or more, but salt marsh, mud and wet sand can still show as flood water. The map has not been tested on the coast, so check any water near the shore against another source."
 
+SPEAK_UP = 0.5  # square km of often wet ground before the answer warns about it; less is nearly always tarmac or bare ground
+OFTEN = "{} square km here is not on the map but looked like open water to the radar in other years too, at this time of year. The map looks for change, so it can miss water on land that floods most winters, as it did on the Ouse Washes in February 2026. It may also be tarmac or smooth bare ground, so check it against another source."
+
 
 def _pass(when, orbit):
     return {"time": f"{when:%Y-%m-%d %H:%M} UTC", "date": str(when.date()), "orbit": orbit}
@@ -125,7 +128,9 @@ def flood_map(where, date, km=10, orbit=None, save=None, web=None) -> dict:
     cover = land(wide, web)
     net, k = tables.network(), MARGIN // CELL
     seen = np.isfinite(now[0]) & np.isfinite(usual[0])
-    water = flood(net.chance(stack(now, usual, heights)), net.cut, cover, seen, LEAST)[k:-k, k:-k] & ~tables.shore_cells(box)
+    shore = tables.shore_cells(box)
+    water = flood(net.chance(stack(now, usual, heights)), net.cut, cover, seen, LEAST)[k:-k, k:-k] & ~shore
+    often = often_wet(usual, cover, seen, LEAST)[k:-k, k:-k] & ~shore & ~water
     built = float((cover[k:-k, k:-k] == 50).mean())
     try:
         outlines = official.outlines(box, when.date(), web)
@@ -143,6 +148,7 @@ def flood_map(where, date, km=10, orbit=None, save=None, web=None) -> dict:
         "days_from_date_asked": abs((when.date() - day).days),
         "other_passes": [_pass(t_, o) for t_, o, _ in sorted(others)],
         "open_flood_water_km2": area(water),
+        "often_wet_and_not_mapped_km2": area(often),
         "main_roads_with_water_m": tables.roads_in(box, water),
         "roads_note": ROADS,
         "postcodes_within_100_m": codes,
@@ -165,6 +171,8 @@ def flood_map(where, date, km=10, orbit=None, save=None, web=None) -> dict:
     inside = tables.share_in_england(box)
     if inside < 0.98:
         out["border"] = f"About {round(100 * (1 - inside))}% of this area is sea or outside England. Roads and postcodes there are missing, and water there is left out of the comparison with the official record."
+    if area(often) >= SPEAK_UP:
+        out["often_wet"] = OFTEN.format(area(often))
     if 4 <= when.month <= 10:
         out["season"] = SUMMER
     if tables.shore_cells(tuple(v + d for v, d in zip(box, (-3000, -3000, 3000, 3000)))).any():
@@ -217,7 +225,7 @@ def write(folder, water, box, about):
     title = f"Open flood water around {about['place']}, {about['radar_pass']['time']}"
     w, s, e, n = box
     edge = [[y, x] for x, y in (lonlat((a, b, a, b))[:2] for a, b in ((w, s), (e, s), (e, n), (w, n)))]
-    words = f"{about['open_flood_water_km2']} km² inside the dashed square, the only area mapped. " + " ".join(about[k] for k in ("season", "coast", "how_good", "note") if k in about)
+    words = f"{about['open_flood_water_km2']} km² inside the dashed square, the only area mapped. " + " ".join(about[k] for k in ("season", "coast", "often_wet", "how_good", "note") if k in about)
     (folder / f"{stem}.html").write_text(PAGE % (title, title, words, json.dumps(polygons).replace("</", "<\\/"), json.dumps(edge)), encoding="utf-8")
     with rasterio.open(folder / f"{stem}.tif", "w", driver="GTiff", width=water.shape[1], height=water.shape[0], count=1, dtype="uint8", crs="EPSG:27700", transform=from_origin(box[0], box[3], CELL, CELL), compress="deflate") as f:
         f.write(water.astype(np.uint8), 1)

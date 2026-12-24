@@ -54,5 +54,54 @@
  "wrongly_mapped_km2_per_1000": {
   "in a dry February": 0.5,
   "in a dry July": 3.1
+ },
+ "winter_2025_26": {
+  "overlap_pct": 56,
+  "right_pct": 82,
+  "found_pct": 64,
+  "strict_overlap_pct": 52,
+  "strict_right_pct": 73,
+  "floods": 3,
+  "places": 5,
+  "places_mapped": 10,
+  "worst_place_pct": 32,
+  "best_place_pct": 77,
+  "methods": {
+   "Otsu split": {
+    "overlap": 1,
+    "right": 1,
+    "found": 99
+   },
+   "threshold": {
+    "overlap": 48,
+    "right": 77,
+    "found": 56
+   },
+   "before and after": {
+    "overlap": 43,
+    "right": 70,
+    "found": 55
+   },
+   "boosted trees": {
+    "overlap": 48,
+    "right": 78,
+    "found": 58
+   },
+   "U-Net, as shipped": {
+    "overlap": 56,
+    "right": 82,
+    "found": 64
+   },
+   "Copernicus, flood layer": {
+    "overlap": 45,
+    "right": 93,
+    "found": 46
+   },
+   "Copernicus, all water": {
+    "overlap": 51,
+    "right": 78,
+    "found": 59
+   }
+  }
  }
 }
