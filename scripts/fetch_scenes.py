@@ -2,6 +2,7 @@
 
     python scripts/fetch_scenes.py --raw <folder>            the nine places the methods are trained and compared on
     python scripts/fetch_scenes.py --raw <folder> --exam     two later floods in new places, opened once, after every choice was made
+    python scripts/fetch_scenes.py --raw <folder> --winter   ten places in winter 2025/26, picked by the rule in choose_floods.py
     python scripts/fetch_scenes.py --raw <folder> --dry      the nine places again in February 2023 and in July 2025, which were very dry
 
 Radar is Sentinel-1. The optical pictures are Sentinel-2, from the same day or the day either side, and stand in for the truth. No account is needed.
@@ -36,6 +37,18 @@ SCENES = {  # name: (flood, box in km on the National Grid, optical day, radar d
 EXAM = {
     "york-2022": ("February 2022", (440, 455, 490, 495), "2022-02-25", "2022-02-24", 154),
     "somerset-2023": ("January 2023", (325, 120, 355, 150), "2023-01-21", "2023-01-22", 103),
+}
+WINTER = {  # the ten that scripts/choose_floods.py picked, all after the last flood the network learned from; a test checks them against its list
+    "bollin-2025": ("December 2025", (350, 350, 400, 400), "2025-12-19", "2025-12-20", 30),
+    "witham-2026": ("March 2026", (500, 350, 550, 400), "2026-03-04", "2026-03-04", 59),
+    "chelmer-2026": ("February 2026", (550, 200, 600, 250), "2026-02-16", "2026-02-16", 81),
+    "stour-2026": ("February 2026", (350, 100, 400, 150), "2026-02-14", "2026-02-15", 154),
+    "arden-2025": ("December 2025", (400, 250, 450, 300), "2025-12-24", "2025-12-24", 81),
+    "teme-2026": ("January 2026", (350, 250, 400, 300), "2026-01-28", "2026-01-28", 154),
+    "fens-2026": ("February 2026", (500, 250, 550, 300), "2026-02-14", "2026-02-13", 132),
+    "windrush-2026": ("February 2026", (400, 200, 450, 250), "2026-02-14", "2026-02-13", 132),
+    "tyne-2026": ("March 2026", (350, 550, 400, 600), "2026-03-14", "2026-03-14", 30),
+    "rother-2026": ("January 2026", (550, 100, 600, 150), "2026-01-10", "2026-01-09", 59),
 }
 DRY = ("2023-02-14", "2023-03-07")  # the driest February in England for 30 years
 SUMMER = ("2025-07-01", "2025-07-14")  # after the driest spring in England for more than a century
@@ -88,11 +101,12 @@ def main():
     ap.add_argument("--raw", required=True, type=Path)
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--exam", action="store_true")
+    ap.add_argument("--winter", action="store_true")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     if a.dry:
         return dry_days(a.raw)
-    places, folder = (EXAM, "exam") if a.exam else (SCENES, "scenes")
+    places, folder = (WINTER, "winter") if a.winter else (EXAM, "exam") if a.exam else (SCENES, "scenes")
     (a.raw / f"flood/{folder}").mkdir(parents=True, exist_ok=True)
     web = _web()
     for name, (flood, km, seen, day, orbit) in places.items():
@@ -109,6 +123,7 @@ def main():
         np.savez_compressed(
             path, now=pack(now, 100), usual=pack(usual, 100), angle=pack(angle, 100), height=pack(h, 10), bands=pack(bands, 10_000), kind=kind.astype(np.uint8),
             land=land(box, web), box=np.array(box), flood=flood, radar=when.isoformat(), optical=seen, orbit=orbit, usual_from=n,
+            satellite=items[0]["properties"]["platform"],
         )
         print(name, when, f"usual from {n} passes, clear {np.isin(kind, (4, 5, 6)).mean():.0%}, snow {(kind == 11).mean():.1%}, radar {np.isfinite(now[0]).mean():.0%}, {time.time() - t0:.0f} s, {path.stat().st_size / 1e6:.0f} MB", flush=True)
 

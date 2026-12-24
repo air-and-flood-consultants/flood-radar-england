@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from . import official, tables
-from .model import flood, stack
+from .model import flood, often_wet, stack
 from .radar import CELL, _web, before, covers, ground, land, passes, picture, read_key
 
 MARGIN = 1200  # metres read around the area asked for, so its edge is mapped as well as its middle
@@ -72,6 +72,9 @@ def _box(e, n, km):
 SUMMER = "The network learned from floods between November and March. In a dry July, single passes sometimes showed water in fields where there was none, and another pass within four days did not. Map one of the other passes as well before you trust this one."
 COAST = "The sea or a tidal estuary is within 3 km of this area. Ground that the usual high tide covers is left out where it is 500 m wide or more, but salt marsh, mud and wet sand can still show as flood water. The map has not been tested on the coast, so check any water near the shore against another source."
 
+SPEAK_UP = 0.5  # square km of often wet ground before the answer warns about it; less is nearly always tarmac or bare ground
+OFTEN = "{} square km here is not on the map but looked like open water to the radar in other years too, at this time of year. The map looks for change, so it can miss water on land that floods most winters, as it did on the Ouse Washes in February 2026. It may also be tarmac or smooth bare ground, so check it against another source."
+
 
 def _pass(when, orbit):
     return {"time": f"{when:%Y-%m-%d %H:%M} UTC", "date": str(when.date()), "orbit": orbit}
@@ -103,7 +106,20 @@ def _choose(box, day, orbit, web):
     return found[0], found[1:]
 
 
-def flood_map(where, date, km=10, orbit=None, save=None, web=None) -> dict:
+def _how_good(tests):
+    """How far to trust a map, in words that go with every answer."""
+    t, later = tests["shipped"], tests["winter_2025_26"]
+    every, small = later["every_place_mapped"], later["little_water"]
+    return (
+        f"On floods of winter 2025/26, which came after it was built, the overlap between this map and a satellite photo was {later['overlap_pct']}%. In the first test, on inland winter floods of 2019 to 2024 that it had not seen, it was {t['overlap_pct']}%. "
+        f"In the later test {later['right_pct']}% of the water it mapped was water, and it found {later['found_pct']}% of the open water in the photo. In the first test that was {t['right_pct']}% and {t['found_pct']}%. "
+        f"The later test is the average of {later['floods']} floods at {later['places']} places, where the overlap ran from {later['worst_place_pct']}% to {later['best_place_pct']}%. With {small['places']} more places of little water counted too, it is {every['overlap']}%. "
+        f"Where the flood was small (under 1 square km in a 50 km square), only {small['right']}% of the water it mapped was water in the photo. Some of those photos were taken up to {small['most_hours_apart']} hours from the radar pass, which may explain part of it. "
+        f"All of this leaves out ground the photo could not settle, such as wet mud. Counting that as dry, {later['strict_right_pct']}% of the mapped water was water in the later test and {t['strict_right_pct']}% in the first."
+    )
+
+
+def flood_map(where, date,km=10, orbit=None, save=None, web=None) -> dict:
     """Map the open flood water around a place on the radar pass closest to a date, and what it touched."""
     e, n, name = _place(where)
     day = _day(date)
@@ -125,7 +141,9 @@ def flood_map(where, date, km=10, orbit=None, save=None, web=None) -> dict:
     cover = land(wide, web)
     net, k = tables.network(), MARGIN // CELL
     seen = np.isfinite(now[0]) & np.isfinite(usual[0])
-    water = flood(net.chance(stack(now, usual, heights)), net.cut, cover, seen, LEAST)[k:-k, k:-k] & ~tables.shore_cells(box)
+    shore = tables.shore_cells(box)
+    water = flood(net.chance(stack(now, usual, heights)), net.cut, cover, seen, LEAST)[k:-k, k:-k] & ~shore
+    often = often_wet(usual, cover, seen, LEAST)[k:-k, k:-k] & ~shore & ~water
     built = float((cover[k:-k, k:-k] == 50).mean())
     try:
         outlines = official.outlines(box, when.date(), web)
@@ -135,7 +153,6 @@ def flood_map(where, date, km=10, orbit=None, save=None, web=None) -> dict:
     area, share = lambda m: round(float(m.sum()) * CELL**2 / 1e6, 2), lambda m: None if not here.any() else round(100 * float((here & m).sum() / here.sum()))  # noqa: E731
     codes, people = tables.people_near(box, water)
     here = water & tables.england_cells(box)  # England's records say nothing about water over the border
-    t = tables.tests()["shipped"]
     out = {
         "place": name,
         "area_km": km,
@@ -143,12 +160,13 @@ def flood_map(where, date, km=10, orbit=None, save=None, web=None) -> dict:
         "days_from_date_asked": abs((when.date() - day).days),
         "other_passes": [_pass(t_, o) for t_, o, _ in sorted(others)],
         "open_flood_water_km2": area(water),
+        "often_wet_and_not_mapped_km2": area(often),
         "main_roads_with_water_m": tables.roads_in(box, water),
         "roads_note": ROADS,
         "postcodes_within_100_m": codes,
         "residents_of_those_postcodes": people,
         "built_up_land_not_mapped_pct": round(100 * built),
-        "how_good": f"On inland winter floods it had not seen, {t['right_pct']}% of the water it mapped was water, and it found {t['found_pct']}% of the open water a satellite photo showed. That leaves out ground the photo could not settle, such as wet mud. Counting all of that as dry, {t['strict_right_pct']}% was water.",
+        "how_good": _how_good(tables.tests()),
         "compared_with": f"{count} passes of the same orbit at the same time of year",
         "note": NOTE,
     }
@@ -164,6 +182,8 @@ def flood_map(where, date, km=10, orbit=None, save=None, web=None) -> dict:
     inside = tables.share_in_england(box)
     if inside < 0.98:
         out["border"] = f"About {round(100 * (1 - inside))}% of this area is sea or outside England. Roads and postcodes there are missing, and water there is left out of the comparison with the official record."
+    if area(often) >= SPEAK_UP:
+        out["often_wet"] = OFTEN.format(area(often))
     if 4 <= when.month <= 10:
         out["season"] = SUMMER
     if tables.shore_cells(tuple(v + d for v, d in zip(box, (-3000, -3000, 3000, 3000)))).any():
@@ -216,7 +236,7 @@ def write(folder, water, box, about):
     title = f"Open flood water around {about['place']}, {about['radar_pass']['time']}"
     w, s, e, n = box
     edge = [[y, x] for x, y in (lonlat((a, b, a, b))[:2] for a, b in ((w, s), (e, s), (e, n), (w, n)))]
-    words = f"{about['open_flood_water_km2']} km² inside the dashed square, the only area mapped. " + " ".join(about[k] for k in ("season", "coast", "how_good", "note") if k in about)
+    words = f"{about['open_flood_water_km2']} km² inside the dashed square, the only area mapped. " + " ".join(about[k] for k in ("season", "coast", "often_wet", "how_good", "note") if k in about)
     (folder / f"{stem}.html").write_text(PAGE % (title, title, words, json.dumps(polygons).replace("</", "<\\/"), json.dumps(edge)), encoding="utf-8")
     with rasterio.open(folder / f"{stem}.tif", "w", driver="GTiff", width=water.shape[1], height=water.shape[0], count=1, dtype="uint8", crs="EPSG:27700", transform=from_origin(box[0], box[3], CELL, CELL), compress="deflate") as f:
         f.write(water.astype(np.uint8), 1)

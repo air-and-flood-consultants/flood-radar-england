@@ -18,7 +18,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from fetch_scenes import EXAM, SCENES  # noqa: E402
+from fetch_scenes import EXAM, SCENES, WINTER  # noqa: E402
 from flood_radar.radar import CELL, _web  # noqa: E402
 
 URL = "https://geoserver.gfm.eodc.eu/geoserver/gfm/wms"
@@ -47,10 +47,13 @@ def layer(name, box, day, web):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--raw", required=True, type=Path)
+    ap.add_argument("--only", nargs="*")
     a = ap.parse_args()
     (a.raw / "flood/gfm").mkdir(parents=True, exist_ok=True)
     web = _web()
-    for name, (_, km, _, day, _) in (SCENES | EXAM).items():
+    for name, (_, km, _, day, _) in (SCENES | EXAM | WINTER).items():
+        if a.only and name not in a.only:
+            continue
         box = tuple(v * 1000 for v in km)
         got = {k: layer(v, box, day, web) for k, v in LAYERS.items()}
         np.savez_compressed(a.raw / f"flood/gfm/{name}.npz", **got)

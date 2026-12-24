@@ -63,6 +63,15 @@ def rule(now, usual, below, drop, size=5):
         return (v < below) & (smooth(usual[0], size) - v > drop)
 
 
+OPEN_WATER = -16.0  # decibels: the level that the darkness threshold settled on in the first test
+
+
+def often_wet(usual, land, seen, least=25):
+    """Ground that looks like open water in the pictures from other years, and is not a mapped river or lake. The map looks for change, so it can miss water there."""
+    with np.errstate(invalid="ignore"):
+        return tidy((smooth(usual[0], 5) < OPEN_WATER) & seen & (land != 80) & (land != 50), least)
+
+
 class Network:
     """The trained U-Net, run with plain numpy, so the tool needs no deep learning library.
 

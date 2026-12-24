@@ -97,6 +97,16 @@ def false_alarms(q, usual, z, seen, net, settings, shore):
     return {"day": str(q["radar"])[:10]} | {k: round(1000 * float((m & open_land).sum() / open_land.sum()), 2) for k, m in maps.items()}
 
 
+def every_map(z, t, km, net, settings, rivals):
+    """The map of every method for a place that none of them learned from, with the network and the levels that ship."""
+    now, usual, height = unpack(z, "now", 100), unpack(z, "usual", 100), z["height"].astype(np.float32) / 10
+    ours = flood(net.chance(stack(now, usual, height)), net.cut, z["land"], t["seen"], LEAST) & ~tables.shore_cells(tuple(v * 1000 for v in km))
+    b1, b2, d2 = np.median([x["threshold"] for x in settings]), *np.median([x["before and after"] for x in settings], 0)
+    v, w = smooth(now[0], 5), smooth(usual[0], 5)
+    trees = rivals["trees"].predict_proba(rivals["look"](now, usual, height))[:, 1].reshape(ours.shape) > rivals["cut"]
+    return {"Otsu split": v < otsu(v), "threshold": v < b1, "before and after": (v < b2) & (w - v > d2), "boosted trees": trees, "U-Net, as shipped": ours}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--raw", required=True, type=Path)
@@ -157,19 +167,14 @@ def main():
     )
     out = ROOT / "results/metrics.json"
     old = json.loads(out.read_text()) if out.exists() else {}
-    m["exam"] = old.get("exam")
+    m["exam"], m["winter"], m["fens_what_if"] = old.get("exam"), old.get("winter"), old.get("fens_what_if")  # the later winter is scored by score_winter.py
     if a.exam:
         m["exam"], rivals = {}, trees_on_all(f)
         for name, (label, km, seen_day, day, orbit) in EXAM.items():
             z = np.load(f / f"exam/{name}.npz")
             t, o, g = truth(z), np.load(f / f"official/{name}.npz"), np.load(f / f"gfm/{name}.npz")
-            now, usual = unpack(z, "now", 100), unpack(z, "usual", 100)
-            ours = flood(net.chance(stack(now, usual, z["height"].astype(np.float32) / 10)), net.cut, z["land"], t["seen"], LEAST) & ~tables.shore_cells(tuple(v * 1000 for v in km))
-            s = [trained[n]["settings"] for n in trained]
-            b1, b2, d2 = np.median([x["threshold"] for x in s]), *np.median([x["before and after"] for x in s], 0)
-            v, w = smooth(now[0], 5), smooth(usual[0], 5)
-            trees = rivals["trees"].predict_proba(rivals["look"](now, usual, z["height"].astype(np.float32) / 10))[:, 1].reshape(ours.shape) > rivals["cut"]
-            maps = {"Otsu split": v < otsu(v), "threshold": v < b1, "before and after": (v < b2) & (w - v > d2), "boosted trees": trees, "U-Net, as shipped": ours}
+            maps = every_map(z, t, km, net, [r["settings"] for r in trained.values()], rivals)
+            ours = maps["U-Net, as shipped"]
             m["exam"][name] = dict(
                 flood=label, optical=seen_day, radar=str(z["radar"])[:16], orbit=orbit, scored_km2=round(t["scored"].sum() * CELL), water_in_photo_km2=round((t["water"] & t["scored"]).sum() * CELL, 1),
                 mapped_where_compared_km2=round((ours & t["scored"] & ~t["unsure"]).sum() * CELL, 1), with_unsure_ground_as_dry=grade(count(ours, t, strict=True)),

@@ -58,10 +58,18 @@ def main(argv=None) -> int:
     elif a.cmd == "map":
         _say(r, a.orbit)
     else:
-        print(f"On {r['shipped']['places']} places in {r['shipped']['floods']} floods, each mapped by a network that had not seen that flood:")
-        print(f"  {'Method':<24}{'Overlap':>8}{'Right':>8}{'Found':>8}")
-        for k, v in r["methods_on_unseen_floods"].items():
-            print(f"  {k:<24}{v['overlap']:>7}%{v['right']:>7}%{v['found']:>7}%")
+        w = r["winter_2025_26"]
+        for title, methods in (
+            (f"First test, floods of 2019 to 2024. {r['shipped']['places']} places in {r['shipped']['floods']} floods, each mapped by a network that had not seen that flood:", r["methods_on_unseen_floods"]),
+            (f"Later test, floods of winter 2025/26, after the network was built. {w['places']} places in {w['floods']} floods, nothing changed:", w["methods"]),
+        ):
+            print(title)
+            print(f"  {'Method':<24}{'Overlap':>8}{'Right':>8}{'Found':>8}")
+            for k, v in methods.items():
+                print(f"  {k:<24}{v['overlap']:>7}%{v['right']:>7}%{v['found']:>7}%")
+        print(f"In the later test the overlap of this map ran from {w['worst_place_pct']}% to {w['best_place_pct']}% at the {w['places']} places scored.")
+        few, every = w["little_water"], w["every_place_mapped"]
+        print(f"Another {few['places']} places had under 1 square km of water in the photo and are left out above. With them counted too, the overlap is {every['overlap']}%. At those {few['places']}, added together, only {few['right']}% of the water it mapped was water in the photo.")
         print(r["meaning"])
     return 0
 
@@ -82,6 +90,8 @@ def _say(r, orbit=None):
         if k in r:
             print(r[k])
     print(f"Open flood water: {r['open_flood_water_km2']} square km. {r['built_up_land_not_mapped_pct']}% of the area is built up and was not mapped.")
+    if "often_wet" in r:
+        print(r["often_wet"])
     roads = [f"{k} ({v} m)" for k, v in list(r["main_roads_with_water_m"].items())[:8]]
     print("Main roads with water in the same 20 m square: " + (", ".join(roads) or "none") + ".")
     if roads:

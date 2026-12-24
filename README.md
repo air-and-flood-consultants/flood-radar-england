@@ -8,6 +8,11 @@ sky is usually cloudy. Radar satellites see through cloud and at night, and thei
 Give this tool a postcode in England and a date. It maps the open flood water on the nearest radar pass, says which main roads it met and how
 many people live beside it, and checks how much of it is in the Environment Agency's open flood record.
 
+**How far to trust it: less on later floods than in our first test.** On floods of winter 2025/26, which came after it was built, its map and a
+satellite photo overlapped by **56%, not 72%**. At the five places scored it ran from 32% to 77%. With the five places of little water counted too,
+it is 42%. Do not lean on it for a small flood: at those five, only 36% of the water it mapped was water in the photo. It can also miss water on land that
+floods most winters. [See the later test](#does-it-still-work-on-later-floods).
+
 - A **flood risk officer** at a county or unitary council uses it for a flood investigation (a section 19 report), or to add a missing outline.
 - An **emergency planner** asks which main roads met water.
 - A **developer, architect or flood consultant** asks whether a field has been under water since 2014.
@@ -18,7 +23,7 @@ many people live beside it, and checks how much of it is in the Environment Agen
 
 ## What we found
 
-**Each method mapped five floods it had not seen**, at nine places, and we compared the maps with satellite photos from the same day or the
+**In the first test, each method mapped five floods of 2019 to 2024 that it had not seen**, at nine places, and we compared the maps with satellite photos from the same day or the
 day either side. *Overlap* is the water both agree on, as a share of the water either shows.
 
 | Method | Overlap | Share of its water that was right | Share of the water it found |
@@ -50,6 +55,40 @@ These scores leave out ground that the photo could not settle, such as wet mud a
   of the nine places it has no outline at all for that flood, and those places hold 145 of the 290 square km. Where there are outlines, 65% of
   the water is inside them. The record can take months to be updated, and councils may hold their own.
 - **98% of the mapped water is inside Flood Zones 2 and 3**, which the network was never shown.
+
+## Does it still work on later floods?
+
+Less well. The first test used floods of 2019 to 2024. We wanted to know about floods that came after the tool was built, so we
+[fixed a rule for choosing them](docs/METHOD.md#a-later-winter) before we opened any picture of winter 2025/26. We took the ten 50 km squares with
+the largest share of their river gauges running high and a clear photo within a day of the radar. (The rule said "the most gauges". Our program
+ranked by share. A count would have picked five other squares, which we have not tested.) [Every square is listed](docs/WINTER_FLOODS.md), with the
+reason it was taken or dropped. We changed nothing in the network.
+
+In five of the ten places the photo showed under 1 square km of flood water, too little to score fairly. The rule left them out in advance.
+The other five, in three floods, gave this:
+
+| Method, winter 2025/26 | Overlap | Share of its water that was right | Share of the water it found |
+|---|---|---|---|
+| Split the picture in two (Otsu) | 1% | 1% | 99% |
+| Darker than usual | 43% | 70% | 55% |
+| Copernicus, flood layer | 45% | 93% | 46% |
+| Darker than a threshold | 48% | 77% | 56% |
+| Boosted trees | 48% | 78% | 58% |
+| Copernicus, all open water | 51% | 78% | 59% |
+| **U-Net, tidied up (used here)** | **56%** | **82%** | **64%** |
+
+- **With the five places of little water counted too, our 56% is 42%**, from 0% to 77% by place. At those five, added together, only 36% of the water it
+  mapped was water in the photo (0.76 of 2.12 square km). Some of the photos were up to 31 hours from the radar, which may explain part of it.
+- **It still came first on average, but we cannot be sure it is better than the plain threshold or the Copernicus service.** Where each place counts
+  once, its lead over the threshold could be anywhere from 6 points behind to 29 points ahead. The threshold did better in the Fens and in Dorset.
+  If every square km counts once, the Fens hold most of the water, and our map comes behind: 40%, against 46% for the threshold and 53% for
+  Copernicus, all open water.
+- **The worst of the five was the Fens, with 32%.** The Ouse Washes looked like open water in the winters before as well. The map looks for change, so it missed most of the
+  water there. The same network finds 71% of it if we paint that ground dry in
+  the pictures of other winters, and 1% as it was. Rougher water on the day made it worse. The tool now warns you where the ground looked like open water in other years too.
+- **The Fens are only a small part of the reason.** Without them the figure would be 58%. Kent and Dorset scored 40% each. The Teme scored 77% and the
+  Witham 76%, as good as the average place in the first test. [METHOD](docs/METHOD.md#a-later-winter) goes through them.
+- If ground the photo could not settle counts as dry, our map scores 52%, 73% and 64%.
 
 ## Use it
 
@@ -150,6 +189,10 @@ If you know of one, please open an issue and we will link to it.
   does not mean that nobody was flooded.
 - **It shows the moment the satellite passed.** That can be hours or days from the peak. From January 2022 to spring 2025 only one satellite was
   working, and gaps of several days are normal.
+- **It is weak on small floods.** Where the photo showed under 1 square km of water in a 50 km square, about two thirds of what it mapped, added over
+  five places, was not water in the photo.
+- **It can miss water on land that floods most winters**, such as the Ouse Washes. It compares the picture with the same weeks of other years. The tool gives a
+  warning where the ground looked like open water then too. That can also be tarmac or smooth bare ground.
 - **Not only floods look dark.** Frozen or very smooth wet ground can pass for water.
 - **A road in the list may be on a bridge or bank above the water.** Check before you say it was closed. The two sides of a dual carriageway are
   counted separately. Minor roads are not included.
@@ -166,7 +209,7 @@ If you know of one, please open an issue and we will link to it.
 ## Rebuild it
 
 `data/` holds the network and the tables the tool needs. To rebuild them, run these in order. The first step reads several GB over the network
-and keeps about 1.3 GB. Training takes about 25 minutes on a laptop with an Apple or NVIDIA graphics chip, and longer without.
+and keeps about 1.3 GB. The later winter adds 0.8 GB. Training takes about 25 minutes on a laptop with an Apple or NVIDIA graphics chip, and longer without.
 
 ```bash
 git clone https://github.com/air-and-flood-consultants/flood-radar-england
@@ -203,6 +246,21 @@ python scripts/train.py --raw <folder>
 ```
 ```bash
 python scripts/evaluate.py --raw <folder> --exam
+```
+```bash
+python scripts/choose_floods.py --raw <folder> --gauges
+```
+```bash
+python scripts/choose_floods.py --raw <folder>
+```
+```bash
+python scripts/fetch_scenes.py --raw <folder> --winter
+```
+```bash
+python scripts/score_winter.py --raw <folder>
+```
+```bash
+python scripts/score_winter.py --raw <folder> --why
 ```
 ```bash
 python scripts/check_passes.py

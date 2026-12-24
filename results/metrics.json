@@ -1073,5 +1073,1192 @@
    "people": 809,
    "in_england": 0.98
   }
+ },
+ "winter": {
+  "places": {
+   "bollin-2025": {
+    "flood": "December 2025",
+    "optical": "2025-12-19",
+    "radar": "2025-12-20T17:58",
+    "orbit": 30,
+    "satellite": "sentinel-1a",
+    "hours_apart": 31,
+    "usual_from": 6,
+    "scored_km2": 1525,
+    "compared_km2": 1522,
+    "water_in_photo_km2": 0.34,
+    "unsure_km2": 2.95,
+    "mapped_where_compared_km2": 0.2,
+    "mapped_km2": 0.4,
+    "missed_km2": 0.24,
+    "missed_that_is_as_dark_in_other_winters": 0.344,
+    "water_as_dark_in_other_winters_km2": 0.09,
+    "found_there": 0.085,
+    "found_elsewhere": 0.369,
+    "missed_decibels_now_and_usual": [
+     -14.1,
+     -13.7
+    ],
+    "extra_km2": 0.1,
+    "extra_within_200_m_of_photo_water": 0.14,
+    "dry_ground_within_200_m": 0.018,
+    "declined": 0.246,
+    "in_the_score": false,
+    "scores": {
+     "Otsu split": {
+      "overlap": 0.0,
+      "right": 0.0,
+      "found": 1.0
+     },
+     "threshold": {
+      "overlap": 0.088,
+      "right": 0.101,
+      "found": 0.406
+     },
+     "before and after": {
+      "overlap": 0.044,
+      "right": 0.051,
+      "found": 0.232
+     },
+     "boosted trees": {
+      "overlap": 0.088,
+      "right": 0.114,
+      "found": 0.274
+     },
+     "U-Net, as shipped": {
+      "overlap": 0.225,
+      "right": 0.491,
+      "found": 0.294
+     }
+    },
+    "with_unsure_ground_as_dry": {
+     "overlap": 0.175,
+     "right": 0.301,
+     "found": 0.294
+    },
+    "copernicus": {
+     "flood": {
+      "overlap": 0.2,
+      "right": 0.408,
+      "found": 0.281
+     },
+     "water": {
+      "overlap": 0.072,
+      "right": 0.078,
+      "found": 0.483
+     },
+     "ours_on_the_same_ground": {
+      "overlap": 0.249,
+      "right": 0.475,
+      "found": 0.344
+     }
+    }
+   },
+   "witham-2026": {
+    "flood": "March 2026",
+    "optical": "2026-03-04",
+    "radar": "2026-03-04T17:42",
+    "orbit": 59,
+    "satellite": "sentinel-1a",
+    "hours_apart": 7,
+    "usual_from": 6,
+    "scored_km2": 945,
+    "compared_km2": 944,
+    "water_in_photo_km2": 1.44,
+    "unsure_km2": 1.08,
+    "mapped_where_compared_km2": 1.14,
+    "mapped_km2": 1.35,
+    "missed_km2": 0.32,
+    "missed_that_is_as_dark_in_other_winters": 0.0,
+    "water_as_dark_in_other_winters_km2": 0.02,
+    "found_there": 1.0,
+    "found_elsewhere": 0.771,
+    "missed_decibels_now_and_usual": [
+     -13.2,
+     -11.3
+    ],
+    "extra_km2": 0.02,
+    "extra_within_200_m_of_photo_water": 0.25,
+    "dry_ground_within_200_m": 0.016,
+    "declined": 0.013,
+    "in_the_score": true,
+    "scores": {
+     "Otsu split": {
+      "overlap": 0.004,
+      "right": 0.004,
+      "found": 0.985
+     },
+     "threshold": {
+      "overlap": 0.632,
+      "right": 0.973,
+      "found": 0.643
+     },
+     "before and after": {
+      "overlap": 0.69,
+      "right": 0.941,
+      "found": 0.721
+     },
+     "boosted trees": {
+      "overlap": 0.641,
+      "right": 0.947,
+      "found": 0.665
+     },
+     "U-Net, as shipped": {
+      "overlap": 0.762,
+      "right": 0.98,
+      "found": 0.774
+     }
+    },
+    "with_unsure_ground_as_dry": {
+     "overlap": 0.733,
+     "right": 0.932,
+     "found": 0.774
+    },
+    "copernicus": {
+     "flood": {
+      "overlap": 0.678,
+      "right": 0.997,
+      "found": 0.679
+     },
+     "water": {
+      "overlap": 0.621,
+      "right": 0.848,
+      "found": 0.699
+     },
+     "ours_on_the_same_ground": {
+      "overlap": 0.772,
+      "right": 0.98,
+      "found": 0.784
+     }
+    }
+   },
+   "chelmer-2026": {
+    "flood": "February 2026",
+    "optical": "2026-02-16",
+    "radar": "2026-02-16T06:13",
+    "orbit": 81,
+    "satellite": "sentinel-1c",
+    "hours_apart": 5,
+    "usual_from": 6,
+    "scored_km2": 753,
+    "compared_km2": 752,
+    "water_in_photo_km2": 0.84,
+    "unsure_km2": 1.59,
+    "mapped_where_compared_km2": 0.51,
+    "mapped_km2": 4.48,
+    "missed_km2": 0.43,
+    "missed_that_is_as_dark_in_other_winters": 0.0,
+    "water_as_dark_in_other_winters_km2": 0.0,
+    "found_there": null,
+    "found_elsewhere": 0.48,
+    "missed_decibels_now_and_usual": [
+     -11.1,
+     -10.8
+    ],
+    "extra_km2": 0.11,
+    "extra_within_200_m_of_photo_water": 0.982,
+    "dry_ground_within_200_m": 0.046,
+    "declined": 0.041,
+    "in_the_score": false,
+    "scores": {
+     "Otsu split": {
+      "overlap": 0.002,
+      "right": 0.002,
+      "found": 0.907
+     },
+     "threshold": {
+      "overlap": 0.228,
+      "right": 0.882,
+      "found": 0.235
+     },
+     "before and after": {
+      "overlap": 0.267,
+      "right": 0.641,
+      "found": 0.314
+     },
+     "boosted trees": {
+      "overlap": 0.358,
+      "right": 0.825,
+      "found": 0.387
+     },
+     "U-Net, as shipped": {
+      "overlap": 0.424,
+      "right": 0.783,
+      "found": 0.48
+     }
+    },
+    "with_unsure_ground_as_dry": {
+     "overlap": 0.367,
+     "right": 0.608,
+     "found": 0.48
+    },
+    "copernicus": {
+     "flood": {
+      "overlap": 0.319,
+      "right": 0.893,
+      "found": 0.332
+     },
+     "water": {
+      "overlap": 0.314,
+      "right": 0.609,
+      "found": 0.394
+     },
+     "ours_on_the_same_ground": {
+      "overlap": 0.437,
+      "right": 0.783,
+      "found": 0.497
+     }
+    }
+   },
+   "stour-2026": {
+    "flood": "February 2026",
+    "optical": "2026-02-14",
+    "radar": "2026-02-15T06:23",
+    "orbit": 154,
+    "satellite": "sentinel-1a",
+    "hours_apart": 19,
+    "usual_from": 6,
+    "scored_km2": 2234,
+    "compared_km2": 2231,
+    "water_in_photo_km2": 1.57,
+    "unsure_km2": 2.56,
+    "mapped_where_compared_km2": 2.86,
+    "mapped_km2": 4.45,
+    "missed_km2": 0.31,
+    "missed_that_is_as_dark_in_other_winters": 0.055,
+    "water_as_dark_in_other_winters_km2": 0.02,
+    "found_there": 0.0,
+    "found_elsewhere": 0.81,
+    "missed_decibels_now_and_usual": [
+     -11.9,
+     -11.8
+    ],
+    "extra_km2": 1.6,
+    "extra_within_200_m_of_photo_water": 0.613,
+    "dry_ground_within_200_m": 0.01,
+    "declined": 0.018,
+    "in_the_score": true,
+    "scores": {
+     "Otsu split": {
+      "overlap": 0.001,
+      "right": 0.001,
+      "found": 0.981
+     },
+     "threshold": {
+      "overlap": 0.44,
+      "right": 0.558,
+      "found": 0.675
+     },
+     "before and after": {
+      "overlap": 0.452,
+      "right": 0.529,
+      "found": 0.757
+     },
+     "boosted trees": {
+      "overlap": 0.403,
+      "right": 0.459,
+      "found": 0.768
+     },
+     "U-Net, as shipped": {
+      "overlap": 0.396,
+      "right": 0.439,
+      "found": 0.801
+     }
+    },
+    "with_unsure_ground_as_dry": {
+     "overlap": 0.29,
+     "right": 0.312,
+     "found": 0.801
+    },
+    "copernicus": {
+     "flood": {
+      "overlap": 0.461,
+      "right": 0.55,
+      "found": 0.739
+     },
+     "water": {
+      "overlap": 0.394,
+      "right": 0.457,
+      "found": 0.743
+     },
+     "ours_on_the_same_ground": {
+      "overlap": 0.402,
+      "right": 0.442,
+      "found": 0.815
+     }
+    }
+   },
+   "arden-2025": {
+    "flood": "December 2025",
+    "optical": "2025-12-24",
+    "radar": "2025-12-24T06:15",
+    "orbit": 81,
+    "satellite": "sentinel-1a",
+    "hours_apart": 5,
+    "usual_from": 6,
+    "scored_km2": 669,
+    "compared_km2": 650,
+    "water_in_photo_km2": 0.95,
+    "unsure_km2": 19.28,
+    "mapped_where_compared_km2": 0.01,
+    "mapped_km2": 0.11,
+    "missed_km2": 0.95,
+    "missed_that_is_as_dark_in_other_winters": 0.027,
+    "water_as_dark_in_other_winters_km2": 0.03,
+    "found_there": 0.0,
+    "found_elsewhere": 0.0,
+    "missed_decibels_now_and_usual": [
+     -10.2,
+     -10.3
+    ],
+    "extra_km2": 0.01,
+    "extra_within_200_m_of_photo_water": 0.115,
+    "dry_ground_within_200_m": 0.047,
+    "declined": 0.544,
+    "in_the_score": false,
+    "scores": {
+     "Otsu split": {
+      "overlap": 0.001,
+      "right": 0.001,
+      "found": 0.484
+     },
+     "threshold": {
+      "overlap": 0.005,
+      "right": 0.007,
+      "found": 0.019
+     },
+     "before and after": {
+      "overlap": 0.0,
+      "right": 0.0,
+      "found": 0.0
+     },
+     "boosted trees": {
+      "overlap": 0.015,
+      "right": 0.071,
+      "found": 0.018
+     },
+     "U-Net, as shipped": {
+      "overlap": 0.0,
+      "right": 0.0,
+      "found": 0.0
+     }
+    },
+    "with_unsure_ground_as_dry": {
+     "overlap": 0.0,
+     "right": 0.0,
+     "found": 0.0
+    },
+    "copernicus": {
+     "flood": {
+      "overlap": 0.012,
+      "right": 0.317,
+      "found": 0.012
+     },
+     "water": {
+      "overlap": 0.03,
+      "right": 0.058,
+      "found": 0.057
+     },
+     "ours_on_the_same_ground": {
+      "overlap": 0.0,
+      "right": 0.0,
+      "found": 0.0
+     }
+    }
+   },
+   "teme-2026": {
+    "flood": "January 2026",
+    "optical": "2026-01-28",
+    "radar": "2026-01-28T06:22",
+    "orbit": 154,
+    "satellite": "sentinel-1c",
+    "hours_apart": 5,
+    "usual_from": 6,
+    "scored_km2": 1524,
+    "compared_km2": 1522,
+    "water_in_photo_km2": 2.36,
+    "unsure_km2": 1.24,
+    "mapped_where_compared_km2": 2.83,
+    "mapped_km2": 12.26,
+    "missed_km2": 0.1,
+    "missed_that_is_as_dark_in_other_winters": 0.0,
+    "water_as_dark_in_other_winters_km2": 0.0,
+    "found_there": 1.0,
+    "found_elsewhere": 0.957,
+    "missed_decibels_now_and_usual": [
+     -12.2,
+     -11.1
+    ],
+    "extra_km2": 0.57,
+    "extra_within_200_m_of_photo_water": 0.824,
+    "dry_ground_within_200_m": 0.016,
+    "declined": 0.036,
+    "in_the_score": true,
+    "scores": {
+     "Otsu split": {
+      "overlap": 0.003,
+      "right": 0.003,
+      "found": 0.997
+     },
+     "threshold": {
+      "overlap": 0.395,
+      "right": 0.436,
+      "found": 0.808
+     },
+     "before and after": {
+      "overlap": 0.307,
+      "right": 0.321,
+      "found": 0.871
+     },
+     "boosted trees": {
+      "overlap": 0.601,
+      "right": 0.618,
+      "found": 0.956
+     },
+     "U-Net, as shipped": {
+      "overlap": 0.772,
+      "right": 0.8,
+      "found": 0.957
+     }
+    },
+    "with_unsure_ground_as_dry": {
+     "overlap": 0.661,
+     "right": 0.682,
+     "found": 0.957
+    },
+    "copernicus": {
+     "flood": {
+      "overlap": 0.647,
+      "right": 0.958,
+      "found": 0.665
+     },
+     "water": {
+      "overlap": 0.56,
+      "right": 0.778,
+      "found": 0.666
+     },
+     "ours_on_the_same_ground": {
+      "overlap": 0.784,
+      "right": 0.809,
+      "found": 0.961
+     }
+    }
+   },
+   "fens-2026": {
+    "flood": "February 2026",
+    "optical": "2026-02-14",
+    "radar": "2026-02-13T17:50",
+    "orbit": 132,
+    "satellite": "sentinel-1a",
+    "hours_apart": 17,
+    "usual_from": 6,
+    "scored_km2": 1315,
+    "compared_km2": 1311,
+    "water_in_photo_km2": 19.61,
+    "unsure_km2": 4.38,
+    "mapped_where_compared_km2": 7.17,
+    "mapped_km2": 10.01,
+    "missed_km2": 13.06,
+    "missed_that_is_as_dark_in_other_winters": 0.702,
+    "water_as_dark_in_other_winters_km2": 9.65,
+    "found_there": 0.049,
+    "found_elsewhere": 0.609,
+    "missed_decibels_now_and_usual": [
+     -15.6,
+     -18.7
+    ],
+    "extra_km2": 0.63,
+    "extra_within_200_m_of_photo_water": 0.587,
+    "dry_ground_within_200_m": 0.04,
+    "declined": 0.013,
+    "in_the_score": true,
+    "scores": {
+     "Otsu split": {
+      "overlap": 0.025,
+      "right": 0.025,
+      "found": 0.998
+     },
+     "threshold": {
+      "overlap": 0.503,
+      "right": 0.945,
+      "found": 0.519
+     },
+     "before and after": {
+      "overlap": 0.284,
+      "right": 0.898,
+      "found": 0.293
+     },
+     "boosted trees": {
+      "overlap": 0.301,
+      "right": 0.939,
+      "found": 0.307
+     },
+     "U-Net, as shipped": {
+      "overlap": 0.323,
+      "right": 0.912,
+      "found": 0.334
+     }
+    },
+    "with_unsure_ground_as_dry": {
+     "overlap": 0.316,
+     "right": 0.856,
+     "found": 0.334
+    },
+    "copernicus": {
+     "flood": {
+      "overlap": 0.242,
+      "right": 0.956,
+      "found": 0.245
+     },
+     "water": {
+      "overlap": 0.588,
+      "right": 0.874,
+      "found": 0.642
+     },
+     "ours_on_the_same_ground": {
+      "overlap": 0.325,
+      "right": 0.915,
+      "found": 0.335
+     }
+    }
+   },
+   "windrush-2026": {
+    "flood": "February 2026",
+    "optical": "2026-02-14",
+    "radar": "2026-02-13T17:50",
+    "orbit": 132,
+    "satellite": "sentinel-1a",
+    "hours_apart": 17,
+    "usual_from": 6,
+    "scored_km2": 704,
+    "compared_km2": 703,
+    "water_in_photo_km2": 0.48,
+    "unsure_km2": 1.15,
+    "mapped_where_compared_km2": 1.21,
+    "mapped_km2": 20.22,
+    "missed_km2": 0.22,
+    "missed_that_is_as_dark_in_other_winters": 0.0,
+    "water_as_dark_in_other_winters_km2": 0.0,
+    "found_there": null,
+    "found_elsewhere": 0.531,
+    "missed_decibels_now_and_usual": [
+     -11.9,
+     -10.9
+    ],
+    "extra_km2": 0.95,
+    "extra_within_200_m_of_photo_water": 0.418,
+    "dry_ground_within_200_m": 0.02,
+    "declined": 0.163,
+    "in_the_score": false,
+    "scores": {
+     "Otsu split": {
+      "overlap": 0.001,
+      "right": 0.001,
+      "found": 0.941
+     },
+     "threshold": {
+      "overlap": 0.068,
+      "right": 0.344,
+      "found": 0.078
+     },
+     "before and after": {
+      "overlap": 0.208,
+      "right": 0.387,
+      "found": 0.31
+     },
+     "boosted trees": {
+      "overlap": 0.194,
+      "right": 0.248,
+      "found": 0.474
+     },
+     "U-Net, as shipped": {
+      "overlap": 0.177,
+      "right": 0.21,
+      "found": 0.531
+     }
+    },
+    "with_unsure_ground_as_dry": {
+     "overlap": 0.142,
+     "right": 0.163,
+     "found": 0.531
+    },
+    "copernicus": {
+     "flood": {
+      "overlap": 0.128,
+      "right": 0.313,
+      "found": 0.179
+     },
+     "water": {
+      "overlap": 0.089,
+      "right": 0.151,
+      "found": 0.179
+     },
+     "ours_on_the_same_ground": {
+      "overlap": 0.185,
+      "right": 0.209,
+      "found": 0.619
+     }
+    }
+   },
+   "tyne-2026": {
+    "flood": "March 2026",
+    "optical": "2026-03-14",
+    "radar": "2026-03-14T17:59",
+    "orbit": 30,
+    "satellite": "sentinel-1a",
+    "hours_apart": 7,
+    "usual_from": 6,
+    "scored_km2": 1881,
+    "compared_km2": 1881,
+    "water_in_photo_km2": 0.01,
+    "unsure_km2": 0.06,
+    "mapped_where_compared_km2": 0.19,
+    "mapped_km2": 0.22,
+    "missed_km2": 0.0,
+    "missed_that_is_as_dark_in_other_winters": 1.0,
+    "water_as_dark_in_other_winters_km2": 0.0,
+    "found_there": 0.833,
+    "found_elsewhere": 1.0,
+    "missed_decibels_now_and_usual": [
+     -21.0,
+     -20.0
+    ],
+    "extra_km2": 0.18,
+    "extra_within_200_m_of_photo_water": 0.172,
+    "dry_ground_within_200_m": 0.001,
+    "declined": 0.0,
+    "in_the_score": false,
+    "scores": {
+     "Otsu split": {
+      "overlap": 0.0,
+      "right": 0.0,
+      "found": 1.0
+     },
+     "threshold": {
+      "overlap": 0.0,
+      "right": 0.0,
+      "found": 0.867
+     },
+     "before and after": {
+      "overlap": 0.001,
+      "right": 0.001,
+      "found": 0.533
+     },
+     "boosted trees": {
+      "overlap": 0.031,
+      "right": 0.031,
+      "found": 1.0
+     },
+     "U-Net, as shipped": {
+      "overlap": 0.03,
+      "right": 0.03,
+      "found": 0.933
+     }
+    },
+    "with_unsure_ground_as_dry": {
+     "overlap": 0.027,
+     "right": 0.027,
+     "found": 0.933
+    },
+    "copernicus": {
+     "flood": {
+      "overlap": 0.0,
+      "right": 0.0,
+      "found": 0.0
+     },
+     "water": {
+      "overlap": 0.006,
+      "right": 0.006,
+      "found": 1.0
+     },
+     "ours_on_the_same_ground": {
+      "overlap": 0.03,
+      "right": 0.03,
+      "found": 0.933
+     }
+    }
+   },
+   "rother-2026": {
+    "flood": "January 2026",
+    "optical": "2026-01-10",
+    "radar": "2026-01-09T17:40",
+    "orbit": 59,
+    "satellite": "sentinel-1c",
+    "hours_apart": 17,
+    "usual_from": 6,
+    "scored_km2": 597,
+    "compared_km2": 586,
+    "water_in_photo_km2": 2.02,
+    "unsure_km2": 11.81,
+    "mapped_where_compared_km2": 2.07,
+    "mapped_km2": 13.19,
+    "missed_km2": 0.84,
+    "missed_that_is_as_dark_in_other_winters": 0.0,
+    "water_as_dark_in_other_winters_km2": 0.0,
+    "found_there": 0.667,
+    "found_elsewhere": 0.583,
+    "missed_decibels_now_and_usual": [
+     -11.9,
+     -10.6
+    ],
+    "extra_km2": 0.89,
+    "extra_within_200_m_of_photo_water": 0.53,
+    "dry_ground_within_200_m": 0.067,
+    "declined": 0.03,
+    "in_the_score": true,
+    "scores": {
+     "Otsu split": {
+      "overlap": 0.003,
+      "right": 0.003,
+      "found": 1.0
+     },
+     "threshold": {
+      "overlap": 0.115,
+      "right": 0.668,
+      "found": 0.122
+     },
+     "before and after": {
+      "overlap": 0.225,
+      "right": 0.57,
+      "found": 0.271
+     },
+     "boosted trees": {
+      "overlap": 0.337,
+      "right": 0.506,
+      "found": 0.501
+     },
+     "U-Net, as shipped": {
+      "overlap": 0.404,
+      "right": 0.569,
+      "found": 0.583
+     }
+    },
+    "with_unsure_ground_as_dry": {
+     "overlap": 0.346,
+     "right": 0.459,
+     "found": 0.583
+    },
+    "copernicus": {
+     "flood": {
+      "overlap": 0.143,
+      "right": 0.929,
+      "found": 0.145
+     },
+     "water": {
+      "overlap": 0.122,
+      "right": 0.404,
+      "found": 0.149
+     },
+     "ours_on_the_same_ground": {
+      "overlap": 0.412,
+      "right": 0.573,
+      "found": 0.595
+     }
+    }
+   }
+  },
+  "places_in_the_score": 5,
+  "floods": 3,
+  "least_water_km2": 1.0,
+  "by_flood": {
+   "Otsu split": {
+    "overlap": 0.006,
+    "right": 0.006,
+    "found": 0.993,
+    "worst_flood": 0.003,
+    "best_flood": 0.01
+   },
+   "threshold": {
+    "overlap": 0.479,
+    "right": 0.771,
+    "found": 0.555,
+    "worst_flood": 0.309,
+    "best_flood": 0.632
+   },
+   "before and after": {
+    "overlap": 0.426,
+    "right": 0.699,
+    "found": 0.548,
+    "worst_flood": 0.285,
+    "best_flood": 0.69
+   },
+   "boosted trees": {
+    "overlap": 0.479,
+    "right": 0.775,
+    "found": 0.584,
+    "worst_flood": 0.314,
+    "best_flood": 0.641
+   },
+   "U-Net, as shipped": {
+    "overlap": 0.561,
+    "right": 0.82,
+    "found": 0.642,
+    "worst_flood": 0.333,
+    "best_flood": 0.762
+   }
+  },
+  "by_flood_with_unsure_ground_as_dry": {
+   "Otsu split": {
+    "overlap": 0.006,
+    "right": 0.006,
+    "found": 0.993,
+    "worst_flood": 0.003,
+    "best_flood": 0.01
+   },
+   "threshold": {
+    "overlap": 0.462,
+    "right": 0.726,
+    "found": 0.555,
+    "worst_flood": 0.3,
+    "best_flood": 0.611
+   },
+   "before and after": {
+    "overlap": 0.408,
+    "right": 0.641,
+    "found": 0.548,
+    "worst_flood": 0.274,
+    "best_flood": 0.662
+   },
+   "boosted trees": {
+    "overlap": 0.442,
+    "right": 0.686,
+    "found": 0.584,
+    "worst_flood": 0.296,
+    "best_flood": 0.608
+   },
+   "U-Net, as shipped": {
+    "overlap": 0.516,
+    "right": 0.728,
+    "found": 0.642,
+    "worst_flood": 0.311,
+    "best_flood": 0.733
+   }
+  },
+  "by_flood_every_place": {
+   "Otsu split": {
+    "overlap": 0.003,
+    "right": 0.003,
+    "found": 0.898,
+    "worst_flood": 0.0,
+    "best_flood": 0.008
+   },
+   "threshold": {
+    "overlap": 0.219,
+    "right": 0.358,
+    "found": 0.442,
+    "worst_flood": 0.03,
+    "best_flood": 0.477
+   },
+   "before and after": {
+    "overlap": 0.183,
+    "right": 0.323,
+    "found": 0.426,
+    "worst_flood": 0.015,
+    "best_flood": 0.299
+   },
+   "boosted trees": {
+    "overlap": 0.353,
+    "right": 0.558,
+    "found": 0.461,
+    "worst_flood": 0.049,
+    "best_flood": 0.571
+   },
+   "U-Net, as shipped": {
+    "overlap": 0.416,
+    "right": 0.683,
+    "found": 0.503,
+    "worst_flood": 0.071,
+    "best_flood": 0.678
+   }
+  },
+  "little_water_added_together": {
+   "overlap": 0.191,
+   "right": 0.358,
+   "found": 0.291,
+   "places": 5,
+   "mapped_and_right_km2": 0.76,
+   "mapped_km2": 2.12,
+   "in_photo_km2": 2.61
+  },
+  "overlap_with_another_least_water": {
+   "0.5": 0.422,
+   "0.75": 0.422,
+   "1.0": 0.561,
+   "1.5": 0.461,
+   "2.0": 0.456
+  },
+  "every_square_km_once": {
+   "Otsu split": 0.007,
+   "threshold": 0.461,
+   "before and after": 0.315,
+   "boosted trees": 0.367,
+   "U-Net, as shipped": 0.402,
+   "copernicus flood": 0.311,
+   "copernicus water": 0.533
+  },
+  "by_place": {
+   "Otsu split": {
+    "overlap": 0.007,
+    "right": 0.007,
+    "found": 0.992,
+    "worst": 0.001,
+    "best": 0.025
+   },
+   "threshold": {
+    "overlap": 0.417,
+    "right": 0.716,
+    "found": 0.553,
+    "worst": 0.115,
+    "best": 0.632
+   },
+   "before and after": {
+    "overlap": 0.392,
+    "right": 0.652,
+    "found": 0.583,
+    "worst": 0.225,
+    "best": 0.69
+   },
+   "boosted trees": {
+    "overlap": 0.457,
+    "right": 0.694,
+    "found": 0.639,
+    "worst": 0.301,
+    "best": 0.641
+   },
+   "U-Net, as shipped": {
+    "overlap": 0.531,
+    "right": 0.74,
+    "found": 0.69,
+    "worst": 0.323,
+    "best": 0.772
+   }
+  },
+  "by_place_every_place": {
+   "Otsu split": {
+    "overlap": 0.004,
+    "right": 0.004,
+    "found": 0.929,
+    "worst": 0.0,
+    "best": 0.025
+   },
+   "threshold": {
+    "overlap": 0.247,
+    "right": 0.491,
+    "found": 0.437,
+    "worst": 0.0,
+    "best": 0.632
+   },
+   "before and after": {
+    "overlap": 0.248,
+    "right": 0.434,
+    "found": 0.43,
+    "worst": 0.0,
+    "best": 0.69
+   },
+   "boosted trees": {
+    "overlap": 0.297,
+    "right": 0.476,
+    "found": 0.535,
+    "worst": 0.015,
+    "best": 0.641
+   },
+   "U-Net, as shipped": {
+    "overlap": 0.351,
+    "right": 0.521,
+    "found": 0.569,
+    "worst": 0.0,
+    "best": 0.772
+   }
+  },
+  "copernicus": {
+   "flood": {
+    "by_flood": {
+     "overlap": 0.454,
+     "right": 0.929,
+     "found": 0.462,
+     "worst_flood": 0.267,
+     "best_flood": 0.678
+    },
+    "by_place": {
+     "overlap": 0.434,
+     "right": 0.878,
+     "found": 0.495,
+     "worst": 0.143,
+     "best": 0.678
+    },
+    "with_unsure_ground_as_dry": {
+     "overlap": 0.437,
+     "right": 0.851,
+     "found": 0.462,
+     "worst_flood": 0.254,
+     "best_flood": 0.658
+    }
+   },
+   "water": {
+    "by_flood": {
+     "overlap": 0.514,
+     "right": 0.779,
+     "found": 0.592,
+     "worst_flood": 0.355,
+     "best_flood": 0.621
+    },
+    "by_place": {
+     "overlap": 0.457,
+     "right": 0.672,
+     "found": 0.58,
+     "worst": 0.122,
+     "best": 0.621
+    },
+    "with_unsure_ground_as_dry": {
+     "overlap": 0.49,
+     "right": 0.725,
+     "found": 0.592,
+     "worst_flood": 0.337,
+     "best_flood": 0.597
+    }
+   },
+   "ours_on_the_same_ground": {
+    "overlap": 0.568,
+    "right": 0.823,
+    "found": 0.649,
+    "worst_flood": 0.335,
+    "best_flood": 0.772
+   }
+  },
+  "range_by_place": [
+   0.368,
+   0.695
+  ],
+  "lead_over": {
+   "Otsu split": [
+    0.357,
+    0.692
+   ],
+   "threshold": [
+    -0.064,
+    0.292
+   ],
+   "before and after": [
+    0.008,
+    0.308
+   ],
+   "boosted trees": [
+    0.019,
+    0.131
+   ],
+   "copernicus flood": [
+    0.009,
+    0.197
+   ],
+   "copernicus water": [
+    -0.098,
+    0.236
+   ]
+  },
+  "leaving_one_place_out": {
+   "witham-2026": {
+    "Otsu split": 0.007,
+    "threshold": 0.403,
+    "before and after": 0.294,
+    "boosted trees": 0.398,
+    "U-Net, as shipped": 0.461
+   },
+   "stour-2026": {
+    "Otsu split": 0.011,
+    "threshold": 0.481,
+    "before and after": 0.42,
+    "boosted trees": 0.475,
+    "U-Net, as shipped": 0.558
+   },
+   "teme-2026": {
+    "Otsu split": 0.006,
+    "threshold": 0.415,
+    "before and after": 0.406,
+    "boosted trees": 0.431,
+    "U-Net, as shipped": 0.5
+   },
+   "fens-2026": {
+    "Otsu split": 0.003,
+    "threshold": 0.46,
+    "before and after": 0.476,
+    "boosted trees": 0.509,
+    "U-Net, as shipped": 0.582
+   },
+   "rother-2026": {
+    "Otsu split": 0.006,
+    "threshold": 0.508,
+    "before and after": 0.433,
+    "boosted trees": 0.519,
+    "U-Net, as shipped": 0.622
+   }
+  },
+  "often_wet_and_not_mapped": {
+   "bollin-2025": {
+    "km2": 0.92,
+    "compared_km2": 0.38,
+    "water_km2": 0.07
+   },
+   "witham-2026": {
+    "km2": 0.27,
+    "compared_km2": 0.0,
+    "water_km2": 0.0
+   },
+   "chelmer-2026": {
+    "km2": 0.03,
+    "compared_km2": 0.0,
+    "water_km2": 0.0
+   },
+   "stour-2026": {
+    "km2": 0.49,
+    "compared_km2": 0.44,
+    "water_km2": 0.01
+   },
+   "arden-2025": {
+    "km2": 1.5,
+    "compared_km2": 0.15,
+    "water_km2": 0.01
+   },
+   "teme-2026": {
+    "km2": 0.77,
+    "compared_km2": 0.66,
+    "water_km2": 0.0
+   },
+   "fens-2026": {
+    "km2": 10.47,
+    "compared_km2": 10.07,
+    "water_km2": 9.1
+   },
+   "windrush-2026": {
+    "km2": 0.53,
+    "compared_km2": 0.1,
+    "water_km2": 0.0
+   },
+   "tyne-2026": {
+    "km2": 1.56,
+    "compared_km2": 1.11,
+    "water_km2": 0.0
+   },
+   "rother-2026": {
+    "km2": 0.0,
+    "compared_km2": 0.0,
+    "water_km2": 0.0
+   }
+  },
+  "first_test_by_place": 0.762
+ },
+ "fens_what_if": {
+  "box_km": [
+   532,
+   268,
+   550,
+   296
+  ],
+  "ground_km2": 8.68,
+  "decibels_now": -16.0,
+  "decibels_in_other_winters": -19.4,
+  "as_it_was": 0.007,
+  "if_dry_in_other_winters": 0.708,
+  "if_as_dark_as_in_other_winters": 0.0,
+  "if_both": 0.997
  }
 }
